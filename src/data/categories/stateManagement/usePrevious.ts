@@ -58,10 +58,6 @@ useEffect(() => {
       },
     ],
   },
-  features: [
-    'Works with any type',
-    'Undefined on first render',
-    'No extra re-render of its own',
-  ],
+  features: ['Works with any type', 'Undefined on first render', 'No extra re-render of its own'],
   tags: ['previous', 'history', 'compare', 'state'],
 };

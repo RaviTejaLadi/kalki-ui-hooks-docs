@@ -92,11 +92,7 @@ const throttledWidth = useThrottle(width, 200);`,
         { name: 'height', type: 'number', description: 'window.innerHeight, or 0 during SSR.' },
       ],
     },
-    features: [
-      'Live resize updates',
-      'SSR-safe zeros on the server',
-      'Automatic listener cleanup',
-    ],
+    features: ['Live resize updates', 'SSR-safe zeros on the server', 'Automatic listener cleanup'],
     tags: ['window', 'resize', 'viewport', 'responsive'],
   },
   {
@@ -151,18 +147,13 @@ function Layout() {
         { name: 'isMobile', type: 'boolean', description: 'True when width is below the sm breakpoint (default 640).' },
       ],
     },
-    features: [
-      'Tailwind-style defaults',
-      'Custom breakpoint maps',
-      'isMobile convenience flag',
-    ],
+    features: ['Tailwind-style defaults', 'Custom breakpoint maps', 'isMobile convenience flag'],
     tags: ['breakpoint', 'tailwind', 'responsive', 'layout'],
   },
   {
     name: 'useOrientation',
     path: 'use-orientation',
-    description:
-      'Track device orientation: angle, Screen Orientation type, and portrait / landscape flags.',
+    description: 'Track device orientation: angle, Screen Orientation type, and portrait / landscape flags.',
     category: 'Responsive',
     icon: '🔄',
     code: `import { useOrientation } from 'kalki-ui-hooks';
@@ -201,11 +192,7 @@ return isPortrait ? <p>Rotate your device</p> : <Game />;`,
         { name: 'isLandscape', type: 'boolean', description: 'True when the viewport is wider than it is tall.' },
       ],
     },
-    features: [
-      'Portrait and landscape flags',
-      'Angle and orientation type',
-      'Works without Screen Orientation API',
-    ],
+    features: ['Portrait and landscape flags', 'Angle and orientation type', 'Works without Screen Orientation API'],
     tags: ['orientation', 'portrait', 'landscape', 'mobile'],
   },
 ];

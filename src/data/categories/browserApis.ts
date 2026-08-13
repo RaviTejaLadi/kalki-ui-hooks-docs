@@ -4,8 +4,7 @@ export const browserApisHooks: HookData[] = [
   {
     name: 'useGeolocation',
     path: 'use-geolocation',
-    description:
-      'Read the device position with loading and error state. Watches for updates via the Geolocation API.',
+    description: 'Read the device position with loading and error state. Watches for updates via the Geolocation API.',
     category: 'Browser APIs',
     icon: '📍',
     code: `import { useGeolocation } from 'kalki-ui-hooks';
@@ -117,18 +116,13 @@ const low = level !== null && level < 0.15 && !charging;`,
         { name: 'level', type: 'number | null', description: 'Battery level from 0 to 1.' },
       ],
     },
-    features: [
-      'Level and charging state',
-      'supported flag for unsupported browsers',
-      'Live battery events',
-    ],
+    features: ['Level and charging state', 'supported flag for unsupported browsers', 'Live battery events'],
     tags: ['battery', 'charging', 'level', 'chromium'],
   },
   {
     name: 'usePermission',
     path: 'use-permission',
-    description:
-      'Query a Permissions API name such as "notifications" or "geolocation" and keep the state in sync.',
+    description: 'Query a Permissions API name such as "notifications" or "geolocation" and keep the state in sync.',
     category: 'Browser APIs',
     icon: '🔐',
     code: `import { usePermission } from 'kalki-ui-hooks';
@@ -168,7 +162,11 @@ if (state === 'denied') return <p>Location is blocked</p>;`,
         },
       ],
       returns: [
-        { name: 'state', type: 'PermissionState | "unsupported"', description: 'Current permission state, or unsupported.' },
+        {
+          name: 'state',
+          type: 'PermissionState | "unsupported"',
+          description: 'Current permission state, or unsupported.',
+        },
         { name: 'loading', type: 'boolean', description: 'True while querying the permission.' },
         {
           name: 'query',
@@ -177,11 +175,7 @@ if (state === 'denied') return <p>Location is blocked</p>;`,
         },
       ],
     },
-    features: [
-      'Live PermissionStatus changes',
-      'unsupported fallback',
-      'Manual query helper',
-    ],
+    features: ['Live PermissionStatus changes', 'unsupported fallback', 'Manual query helper'],
     tags: ['permission', 'notifications', 'geolocation', 'privacy'],
   },
   {
@@ -216,15 +210,9 @@ if (!visible) setUnread((n) => n + 1);`,
     ],
     api: {
       parameters: [],
-      returns: [
-        { name: 'visible', type: 'boolean', description: 'True when document.visibilityState is visible.' },
-      ],
+      returns: [{ name: 'visible', type: 'boolean', description: 'True when document.visibilityState is visible.' }],
     },
-    features: [
-      'Tab visibility without extra libraries',
-      'SSR-safe default of true',
-      'Pairs with timers and sockets',
-    ],
+    features: ['Tab visibility without extra libraries', 'SSR-safe default of true', 'Pairs with timers and sockets'],
     tags: ['visibility', 'tab', 'background', 'document'],
   },
   {
@@ -271,15 +259,9 @@ function Screensaver() {
           default: "['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'wheel']",
         },
       ],
-      returns: [
-        { name: 'idle', type: 'boolean', description: 'True when the user has been idle for ms.' },
-      ],
+      returns: [{ name: 'idle', type: 'boolean', description: 'True when the user has been idle for ms.' }],
     },
-    features: [
-      'Configurable timeout',
-      'Custom activity events',
-      'Passive listeners',
-    ],
+    features: ['Configurable timeout', 'Custom activity events', 'Passive listeners'],
     tags: ['idle', 'inactivity', 'session', 'timeout'],
   },
   {
@@ -329,11 +311,7 @@ function Player() {
         { name: 'toggle', type: '() => Promise<void>', description: 'Toggle fullscreen.' },
       ],
     },
-    features: [
-      'enter, exit, and toggle',
-      'webkit prefix fallback',
-      'Tracks the attached element only',
-    ],
+    features: ['enter, exit, and toggle', 'webkit prefix fallback', 'Tracks the attached element only'],
     tags: ['fullscreen', 'video', 'player', 'webkit'],
   },
   {
@@ -397,11 +375,7 @@ if (permission === 'unsupported') return null;`,
         },
       ],
     },
-    features: [
-      'Permission request helper',
-      'notify returns null if blocked',
-      'unsupported fallback',
-    ],
+    features: ['Permission request helper', 'notify returns null if blocked', 'unsupported fallback'],
     tags: ['notification', 'permission', 'desktop', 'alert'],
   },
   {
@@ -461,11 +435,7 @@ const onShare = () => {
         },
       ],
     },
-    features: [
-      'isSupported for fallbacks',
-      'Returns false on cancel',
-      'ShareData title, text, url, files',
-    ],
+    features: ['isSupported for fallbacks', 'Returns false on cancel', 'ShareData title, text, url, files'],
     tags: ['share', 'web-share', 'mobile', 'clipboard'],
   },
 ];

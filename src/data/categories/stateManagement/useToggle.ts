@@ -63,10 +63,6 @@ function Panel() {
       { name: 'setValue', type: '(value: boolean) => void', description: 'Set an explicit boolean.' },
     ],
   },
-  features: [
-    'toggle, setTrue, and setFalse',
-    'Optional initial value',
-    'Stable callback identities',
-  ],
+  features: ['toggle, setTrue, and setFalse', 'Optional initial value', 'Stable callback identities'],
   tags: ['toggle', 'boolean', 'state', 'switch'],
 };

@@ -94,7 +94,11 @@ remove();`,
       ],
       returns: [
         { name: 'value', type: 'string | null', description: 'Current cookie value, or null if missing.' },
-        { name: 'set', type: '(value: string, options?: UseCookieOptions) => void', description: 'Set or update the cookie.' },
+        {
+          name: 'set',
+          type: '(value: string, options?: UseCookieOptions) => void',
+          description: 'Set or update the cookie.',
+        },
         { name: 'remove', type: '() => void', description: 'Expire and clear the cookie.' },
       ],
     },
@@ -174,7 +178,11 @@ const { value, set, remove } = useIndexedDB<Settings>(
         },
       ],
       returns: [
-        { name: 'value', type: 'T | undefined', description: 'Stored value, or undefined while loading / after remove.' },
+        {
+          name: 'value',
+          type: 'T | undefined',
+          description: 'Stored value, or undefined while loading / after remove.',
+        },
         { name: 'set', type: '(value: T) => Promise<void>', description: 'Persist a new value for the key.' },
         { name: 'remove', type: '() => Promise<void>', description: 'Delete the stored value.' },
         { name: 'loading', type: 'boolean', description: 'True while the initial read is in progress.' },

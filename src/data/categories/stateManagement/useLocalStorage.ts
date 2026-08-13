@@ -62,11 +62,6 @@ setCount((n) => n + 1);`,
       },
     ],
   },
-  features: [
-    'useState-compatible setter',
-    'JSON serialize / deserialize',
-    'SSR-safe',
-    'Errors are caught, not thrown',
-  ],
+  features: ['useState-compatible setter', 'JSON serialize / deserialize', 'SSR-safe', 'Errors are caught, not thrown'],
   tags: ['localStorage', 'persistence', 'state', 'ssr'],
 };

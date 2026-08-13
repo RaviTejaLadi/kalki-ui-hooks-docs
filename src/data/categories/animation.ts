@@ -174,9 +174,7 @@ return <p>{Math.round(animated)}</p>;`,
           default: '0.01',
         },
       ],
-      returns: [
-        { name: 'value', type: 'number', description: 'Current animated value.' },
-      ],
+      returns: [{ name: 'value', type: 'number', description: 'Current animated value.' }],
     },
     features: [
       'Spring physics without extra libraries',

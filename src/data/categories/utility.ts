@@ -46,11 +46,7 @@ const save = async () => {
         },
       ],
     },
-    features: [
-      'Stable function identity',
-      'Safe to call from async code',
-      'Prevents updates after unmount',
-    ],
+    features: ['Stable function identity', 'Safe to call from async code', 'Prevents updates after unmount'],
     tags: ['mounted', 'async', 'cleanup', 'utility'],
   },
   {
@@ -109,11 +105,7 @@ function UserPanel({ userId }: { userId: string }) {
       ],
       returns: [],
     },
-    features: [
-      'Skips the mount render',
-      'Same API as useEffect',
-      'Supports cleanup functions',
-    ],
+    features: ['Skips the mount render', 'Same API as useEffect', 'Supports cleanup functions'],
     tags: ['effect', 'update', 'didUpdate', 'utility'],
   },
   {
@@ -163,11 +155,7 @@ useMount(onMount);`,
       ],
       returns: [],
     },
-    features: [
-      'Mount-only intent in the name',
-      'Runs after first paint',
-      'Useful for analytics and bootstrap work',
-    ],
+    features: ['Mount-only intent in the name', 'Runs after first paint', 'Useful for analytics and bootstrap work'],
     tags: ['mount', 'lifecycle', 'utility'],
   },
   {
@@ -218,11 +206,7 @@ function Editor() {
       ],
       returns: [],
     },
-    features: [
-      'Always calls the latest callback',
-      'No stale closures in cleanup',
-      'Ideal for last-chance persistence',
-    ],
+    features: ['Always calls the latest callback', 'No stale closures in cleanup', 'Ideal for last-chance persistence'],
     tags: ['unmount', 'lifecycle', 'cleanup', 'utility'],
   },
   {
@@ -337,8 +321,7 @@ useEffect(() => {
   {
     name: 'useRenderCount',
     path: 'use-render-count',
-    description:
-      'Count how many times the component has rendered. Helpful when debugging unnecessary updates.',
+    description: 'Count how many times the component has rendered. Helpful when debugging unnecessary updates.',
     category: 'Utility',
     icon: '#️⃣',
     code: `import { useRenderCount } from 'kalki-ui-hooks';
@@ -384,11 +367,7 @@ useEffect(() => {
         },
       ],
     },
-    features: [
-      'Increments on every render',
-      'No arguments required',
-      'Pairs well with useWhyDidYouUpdate',
-    ],
+    features: ['Increments on every render', 'No arguments required', 'Pairs well with useWhyDidYouUpdate'],
     tags: ['debug', 'performance', 'renders', 'utility'],
   },
   {
@@ -461,11 +440,7 @@ useEffect(() => {
         },
       ],
     },
-    features: [
-      'Always stores the newest value',
-      'Avoids stale closures',
-      'Lets callbacks stay memoized',
-    ],
+    features: ['Always stores the newest value', 'Avoids stale closures', 'Lets callbacks stay memoized'],
     tags: ['ref', 'latest', 'stale-closure', 'utility'],
   },
 ];

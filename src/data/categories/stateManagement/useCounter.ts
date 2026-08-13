@@ -86,10 +86,6 @@ reset();`,
       { name: 'reset', type: '() => void', description: 'Restore the clamped initial value.' },
     ],
   },
-  features: [
-    'min, max, and step',
-    'Clamped set and reset',
-    'Stable increment/decrement callbacks',
-  ],
+  features: ['min, max, and step', 'Clamped set and reset', 'Stable increment/decrement callbacks'],
   tags: ['counter', 'number', 'state', 'bounds'],
 };

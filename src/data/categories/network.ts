@@ -4,8 +4,7 @@ export const networkHooks: HookData[] = [
   {
     name: 'useFetch',
     path: 'use-fetch',
-    description:
-      'Fetch JSON from a URL with loading, error, and refetch. Pass null as the URL to skip the request.',
+    description: 'Fetch JSON from a URL with loading, error, and refetch. Pass null as the URL to skip the request.',
     category: 'Network',
     icon: '🌐',
     code: `import { useFetch } from 'kalki-ui-hooks';
@@ -139,7 +138,11 @@ function SaveButton() {
         },
       ],
       returns: [
-        { name: 'execute', type: '(...args: Args) => Promise<T | undefined>', description: 'Invoke the async function.' },
+        {
+          name: 'execute',
+          type: '(...args: Args) => Promise<T | undefined>',
+          description: 'Invoke the async function.',
+        },
         { name: 'status', type: '"idle" | "pending" | "success" | "error"', description: 'Current async status.' },
         { name: 'value', type: 'T | null', description: 'Resolved value.' },
         { name: 'error', type: 'Error | null', description: 'Rejected error.' },
@@ -353,8 +356,7 @@ function Posts() {
   {
     name: 'useWebSocket',
     path: 'use-web-socket',
-    description:
-      'WebSocket client with send, lastMessage, readyState, and close. Optional automatic reconnect.',
+    description: 'WebSocket client with send, lastMessage, readyState, and close. Optional automatic reconnect.',
     category: 'Network',
     icon: '🔌',
     code: `import { useWebSocket } from 'kalki-ui-hooks';
@@ -393,17 +395,63 @@ send('hello');`,
     ],
     api: {
       parameters: [
-        { name: 'url', type: 'string | null', description: 'Socket URL, or null to stay disconnected.', required: true },
-        { name: 'options.onMessage', type: '(event: MessageEvent) => void', description: 'Called when a message is received.', required: false },
-        { name: 'options.onOpen', type: '(event: Event) => void', description: 'Called when the socket opens.', required: false },
-        { name: 'options.onClose', type: '(event: CloseEvent) => void', description: 'Called when the socket closes.', required: false },
-        { name: 'options.onError', type: '(event: Event) => void', description: 'Called when the socket errors.', required: false },
-        { name: 'options.reconnect', type: 'boolean', description: 'Reconnect after close.', required: false, default: 'true' },
-        { name: 'options.reconnectInterval', type: 'number', description: 'Delay between reconnect attempts in milliseconds.', required: false, default: '2000' },
-        { name: 'options.protocols', type: 'string | string[]', description: 'WebSocket subprotocols.', required: false },
+        {
+          name: 'url',
+          type: 'string | null',
+          description: 'Socket URL, or null to stay disconnected.',
+          required: true,
+        },
+        {
+          name: 'options.onMessage',
+          type: '(event: MessageEvent) => void',
+          description: 'Called when a message is received.',
+          required: false,
+        },
+        {
+          name: 'options.onOpen',
+          type: '(event: Event) => void',
+          description: 'Called when the socket opens.',
+          required: false,
+        },
+        {
+          name: 'options.onClose',
+          type: '(event: CloseEvent) => void',
+          description: 'Called when the socket closes.',
+          required: false,
+        },
+        {
+          name: 'options.onError',
+          type: '(event: Event) => void',
+          description: 'Called when the socket errors.',
+          required: false,
+        },
+        {
+          name: 'options.reconnect',
+          type: 'boolean',
+          description: 'Reconnect after close.',
+          required: false,
+          default: 'true',
+        },
+        {
+          name: 'options.reconnectInterval',
+          type: 'number',
+          description: 'Delay between reconnect attempts in milliseconds.',
+          required: false,
+          default: '2000',
+        },
+        {
+          name: 'options.protocols',
+          type: 'string | string[]',
+          description: 'WebSocket subprotocols.',
+          required: false,
+        },
       ],
       returns: [
-        { name: 'send', type: '(data: string | ArrayBufferLike | Blob | ArrayBufferView) => void', description: 'Send data when the socket is open.' },
+        {
+          name: 'send',
+          type: '(data: string | ArrayBufferLike | Blob | ArrayBufferView) => void',
+          description: 'Send data when the socket is open.',
+        },
         { name: 'lastMessage', type: 'MessageEvent | null', description: 'Most recent message event.' },
         { name: 'readyState', type: 'number', description: 'Current WebSocket readyState.' },
         { name: 'close', type: '() => void', description: 'Close without reconnecting.' },
@@ -420,8 +468,7 @@ send('hello');`,
   {
     name: 'useOnlineStatus',
     path: 'use-online-status',
-    description:
-      'Subscribe to navigator.onLine and update when the browser fires online / offline events.',
+    description: 'Subscribe to navigator.onLine and update when the browser fires online / offline events.',
     category: 'Network',
     icon: '📡',
     code: `import { useOnlineStatus } from 'kalki-ui-hooks';
@@ -456,11 +503,7 @@ useInterval(refresh, isOnline ? 5000 : null);`,
         },
       ],
     },
-    features: [
-      'Live online / offline events',
-      'SSR-safe default of true',
-      'No extra libraries',
-    ],
+    features: ['Live online / offline events', 'SSR-safe default of true', 'No extra libraries'],
     tags: ['online', 'offline', 'network', 'navigator'],
   },
 ];

@@ -109,11 +109,7 @@ useTrace(count, 'count');`,
         },
       ],
     },
-    features: [
-      'Logs only when the value actually changes',
-      'Object.is comparison',
-      'Returns the value for inline use',
-    ],
+    features: ['Logs only when the value actually changes', 'Object.is comparison', 'Returns the value for inline use'],
     tags: ['debug', 'trace', 'development', 'console'],
   },
 ];

@@ -79,7 +79,11 @@ Array.from(entries()).map(([key, value]) => (
       { name: 'values', type: '() => IterableIterator<V>', description: 'Iterator of values.' },
       { name: 'entries', type: '() => IterableIterator<[K, V]>', description: 'Iterator of entries.' },
       { name: 'reset', type: '() => void', description: 'Restore the initial entries.' },
-      { name: 'setMultiple', type: '(entries: [K, V][] | Map<K, V>) => void', description: 'Merge many entries in one update.' },
+      {
+        name: 'setMultiple',
+        type: '(entries: [K, V][] | Map<K, V>) => void',
+        description: 'Merge many entries in one update.',
+      },
     ],
   },
   features: [

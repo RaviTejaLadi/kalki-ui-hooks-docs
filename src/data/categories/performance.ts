@@ -63,11 +63,7 @@ const visible = items.filter((item) => item.includes(debouncedFilter));`,
         },
       ],
     },
-    features: [
-      'Generic over any value type',
-      'Clears the timeout on unmount',
-      'Restarts when value or delay changes',
-    ],
+    features: ['Generic over any value type', 'Clears the timeout on unmount', 'Restarts when value or delay changes'],
     tags: ['debounce', 'search', 'performance', 'input'],
   },
   {
@@ -120,11 +116,7 @@ const y = useThrottle(scrollY, 100);`,
         },
       ],
     },
-    features: [
-      'Leading update plus trailing flush',
-      'Generic over any value type',
-      'Automatic timeout cleanup',
-    ],
+    features: ['Leading update plus trailing flush', 'Generic over any value type', 'Automatic timeout cleanup'],
     tags: ['throttle', 'resize', 'scroll', 'performance'],
   },
   {
@@ -166,11 +158,7 @@ function Profile({ user, theme }: { user: { name: string }; theme: string }) {
       ],
       returns: [],
     },
-    features: [
-      'Object.is per-key comparison',
-      'Logs from and to for each change',
-      'Development-only debugging aid',
-    ],
+    features: ['Object.is per-key comparison', 'Logs from and to for each change', 'Development-only debugging aid'],
     tags: ['debug', 'rerender', 'performance', 'props'],
   },
   {
@@ -228,15 +216,9 @@ function List({ items }: { items: { id: string; name: string }[] }) {
           required: true,
         },
       ],
-      returns: [
-        { name: 'value', type: 'T', description: 'Memoized value from the last time deps changed.' },
-      ],
+      returns: [{ name: 'value', type: 'T', description: 'Memoized value from the last time deps changed.' }],
     },
-    features: [
-      'Invalidates only when deps change',
-      'Object.is comparison',
-      'More predictable than useMemo',
-    ],
+    features: ['Invalidates only when deps change', 'Object.is comparison', 'More predictable than useMemo'],
     tags: ['memo', 'performance', 'referential-stability'],
   },
 ];

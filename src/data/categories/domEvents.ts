@@ -63,11 +63,7 @@ useClickOutside(ref, () => setOpen(false));`,
       ],
       returns: [],
     },
-    features: [
-      'Mouse and touch',
-      'Always uses the latest handler',
-      'Automatic listener cleanup',
-    ],
+    features: ['Mouse and touch', 'Always uses the latest handler', 'Automatic listener cleanup'],
     tags: ['click-outside', 'dropdown', 'modal', 'popover'],
   },
   {
@@ -111,7 +107,12 @@ useEventListener('scroll', onScroll, ref);`,
     api: {
       parameters: [
         { name: 'eventName', type: 'K extends keyof WindowEventMap', description: 'Event name.', required: true },
-        { name: 'handler', type: '(event: WindowEventMap[K]) => void', description: 'Event handler. The latest version is always used.', required: true },
+        {
+          name: 'handler',
+          type: '(event: WindowEventMap[K]) => void',
+          description: 'Event handler. The latest version is always used.',
+          required: true,
+        },
         {
           name: 'element',
           type: 'RefObject<HTMLElement | null> | Window | Document | HTMLElement | MediaQueryList | null',
@@ -128,18 +129,13 @@ useEventListener('scroll', onScroll, ref);`,
       ],
       returns: [],
     },
-    features: [
-      'Window, document, element, or ref',
-      'Latest handler without rebinding',
-      'Automatic cleanup',
-    ],
+    features: ['Window, document, element, or ref', 'Latest handler without rebinding', 'Automatic cleanup'],
     tags: ['event-listener', 'window', 'keydown', 'dom'],
   },
   {
     name: 'useKeyPress',
     path: 'use-key-press',
-    description:
-      'Return true while a key (or one of several keys) is held down. Matches KeyboardEvent.key.',
+    description: 'Return true while a key (or one of several keys) is held down. Matches KeyboardEvent.key.',
     category: 'DOM Events',
     icon: '⌨️',
     code: `import { useKeyPress } from 'kalki-ui-hooks';
@@ -178,15 +174,9 @@ function ShortcutHint() {
           required: true,
         },
       ],
-      returns: [
-        { name: 'pressed', type: 'boolean', description: 'True while the key is held down.' },
-      ],
+      returns: [{ name: 'pressed', type: 'boolean', description: 'True while the key is held down.' }],
     },
-    features: [
-      'Single key or a list',
-      'Uses KeyboardEvent.key',
-      'Automatic listener cleanup',
-    ],
+    features: ['Single key or a list', 'Uses KeyboardEvent.key', 'Automatic listener cleanup'],
     tags: ['keyboard', 'hotkey', 'keydown', 'shortcut'],
   },
   {
@@ -226,18 +216,13 @@ function TooltipTarget() {
         { name: 'hovered', type: 'boolean', description: 'Whether the pointer is over the element.' },
       ],
     },
-    features: [
-      'Callback ref, no extra useRef',
-      'Typed for any HTMLElement',
-      'mouseenter / mouseleave',
-    ],
+    features: ['Callback ref, no extra useRef', 'Typed for any HTMLElement', 'mouseenter / mouseleave'],
     tags: ['hover', 'mouseenter', 'tooltip', 'ref'],
   },
   {
     name: 'useFocus',
     path: 'use-focus',
-    description:
-      'Track focus state on an element and expose programmatic focus() and blur() helpers.',
+    description: 'Track focus state on an element and expose programmatic focus() and blur() helpers.',
     category: 'DOM Events',
     icon: '🎯',
     code: `import { useFocus } from 'kalki-ui-hooks';
@@ -279,11 +264,7 @@ function SearchField() {
         { name: 'blur', type: '() => void', description: 'Programmatically blur the element.' },
       ],
     },
-    features: [
-      'Focus flag plus helpers',
-      'Callback ref',
-      'Typed for any HTMLElement',
-    ],
+    features: ['Focus flag plus helpers', 'Callback ref', 'Typed for any HTMLElement'],
     tags: ['focus', 'blur', 'input', 'a11y'],
   },
   {
@@ -362,19 +343,13 @@ function DeleteButton() {
         { name: 'onTouchEnd', type: '(event: TouchEvent) => void', description: 'Release handler for touch.' },
       ],
     },
-    features: [
-      'Mouse and touch',
-      'Configurable delay',
-      'Start, finish, and cancel hooks',
-      'Spread onto any element',
-    ],
+    features: ['Mouse and touch', 'Configurable delay', 'Start, finish, and cancel hooks', 'Spread onto any element'],
     tags: ['long-press', 'touch', 'gesture', 'hold'],
   },
   {
     name: 'useDrag',
     path: 'use-drag',
-    description:
-      'Track pointer drag on an element and expose a translated { x, y } position plus an isDragging flag.',
+    description: 'Track pointer drag on an element and expose a translated { x, y } position plus an isDragging flag.',
     category: 'DOM Events',
     icon: '🤏',
     code: `import { useDrag } from 'kalki-ui-hooks';
@@ -425,12 +400,7 @@ function Card() {
         { name: 'reset', type: '() => void', description: 'Reset position to the origin.' },
       ],
     },
-    features: [
-      'Pointer Events with capture',
-      'Mouse, pen, and touch',
-      'Cumulative x / y translation',
-      'reset helper',
-    ],
+    features: ['Pointer Events with capture', 'Mouse, pen, and touch', 'Cumulative x / y translation', 'reset helper'],
     tags: ['drag', 'pointer', 'position', 'gesture'],
   },
   {
@@ -480,11 +450,7 @@ function LazyImage({ src }: { src: string }) {
         { name: 'isIntersecting', type: 'boolean', description: 'Whether the element intersects the root.' },
       ],
     },
-    features: [
-      'Lazy loading and sentinels',
-      'Full IntersectionObserver options',
-      'isIntersecting convenience flag',
-    ],
+    features: ['Lazy loading and sentinels', 'Full IntersectionObserver options', 'isIntersecting convenience flag'],
     tags: ['intersection', 'lazy', 'viewport', 'observer'],
   },
   {
@@ -529,18 +495,13 @@ function Box() {
         { name: 'entry', type: 'ResizeObserverEntry | null', description: 'Latest resize observer entry.' },
       ],
     },
-    features: [
-      'Element size, not window size',
-      'contentRect width and height',
-      'Full ResizeObserver entry',
-    ],
+    features: ['Element size, not window size', 'contentRect width and height', 'Full ResizeObserver entry'],
     tags: ['resize', 'observer', 'measure', 'chart'],
   },
   {
     name: 'useMutationObserver',
     path: 'use-mutation-observer',
-    description:
-      'Observe DOM mutations on an element. Returns a callback ref to attach to the target.',
+    description: 'Observe DOM mutations on an element. Returns a callback ref to attach to the target.',
     category: 'DOM Events',
     icon: '🔬',
     code: `import { useMutationObserver } from 'kalki-ui-hooks';
@@ -589,9 +550,7 @@ function LiveRegion() {
           default: '{ childList: true, subtree: true, attributes: true }',
         },
       ],
-      returns: [
-        { name: 'ref', type: 'RefCallback<T>', description: 'Callback ref for the observed element.' },
-      ],
+      returns: [{ name: 'ref', type: 'RefCallback<T>', description: 'Callback ref for the observed element.' }],
     },
     features: [
       'Standard MutationObserver options',
