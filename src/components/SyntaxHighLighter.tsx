@@ -17,6 +17,7 @@ interface SyntaxHighlighterProps {
   lineNumbers?: boolean;
   title?: string;
   showCopyButton?: boolean;
+  className?: string;
 }
 
 export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
@@ -24,6 +25,7 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
   language = 'jsx',
   lineNumbers = false,
   showCopyButton = true,
+  className,
   ...rest
 }) => {
   const { theme } = useTheme();
@@ -89,7 +91,10 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
 
   return (
     <div
-      className={cn('group relative overflow-hidden rounded-xl border border-border/70 bg-[hsl(var(--code-surface))]')}
+      className={cn(
+        'group relative overflow-hidden rounded-xl border border-border/70 bg-[hsl(var(--code-surface))]',
+        className
+      )}
     >
       <div className="relative">
         {showCopyButton && (

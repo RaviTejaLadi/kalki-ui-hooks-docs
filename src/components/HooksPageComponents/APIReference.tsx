@@ -1,5 +1,7 @@
 import { Badge, Table, TableBody, TableCell, TableHead, TableRow } from 'kalki-ui';
+import { Braces } from 'lucide-react';
 import type { HookAPI } from '@/types/HookAPI';
+import SectionTitle from './SectionTitle';
 
 interface APIReferenceProps {
   api?: HookAPI;
@@ -10,7 +12,7 @@ const APIReference = ({ api }: APIReferenceProps) => {
 
   return (
     <section className="docs-card space-y-6 rounded-xl p-5 sm:p-6">
-      <h2 className="text-xl font-semibold tracking-tight text-foreground">API Reference</h2>
+      <SectionTitle icon={Braces}>API Reference</SectionTitle>
 
       <div>
         <h3 className="mb-3 text-sm font-semibold text-foreground">Parameters</h3>

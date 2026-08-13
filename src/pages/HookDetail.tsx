@@ -1,12 +1,16 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { BookOpen, Sparkles, Zap } from 'lucide-react';
-import { Button, Card, CardContent, CardHeader, CardTitle } from 'kalki-ui';
+import { BookOpen, Package, Zap } from 'lucide-react';
+import { Button } from 'kalki-ui';
 import { getHookByPath, hooksData } from '../data/hooksData';
+import { hookDemos } from '@/demos';
+import { demoSource } from '@/demos/source';
+import DemoFrame from '@/demos/DemoFrame';
 import { SyntaxHighlighter } from '../components/SyntaxHighLighter';
 import HookNavigationFooter from '@/components/HooksPageComponents/HookNavigationFooter';
 import HeaderSection from '@/components/HooksPageComponents/HeaderSection';
 import APIReference from '@/components/HooksPageComponents/APIReference';
+import SectionTitle from '@/components/HooksPageComponents/SectionTitle';
 
 const HookDetail: React.FC = () => {
   const { hookPath } = useParams<{ hookPath: string }>();
@@ -28,46 +32,34 @@ const HookDetail: React.FC = () => {
   const currentIndex = hooksData.findIndex((item) => item.path === hook.path);
   const prevHook = currentIndex > 0 ? hooksData[currentIndex - 1] : null;
   const nextHook = currentIndex < hooksData.length - 1 ? hooksData[currentIndex + 1] : null;
+  const Demo = hookDemos[hook.path];
+  const demoCode = demoSource[hook.path] ?? hook.code;
 
   return (
     <div className="px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <HeaderSection name={hook.name} category={hook.category} description={hook.description} />
+        <HeaderSection
+          name={hook.name}
+          category={hook.category}
+          description={hook.description}
+          features={hook.features}
+        />
 
         <div className="space-y-6">
-          <section className="docs-card rounded-xl p-5 sm:p-6">
-            <div className="mb-4 flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-primary" />
-              <h2 className="text-xl font-semibold tracking-tight">Basic usage</h2>
-            </div>
-            {hook.usage && <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{hook.usage}</p>}
-            {hook.code && <SyntaxHighlighter code={hook.code} />}
+          <section className="docs-card space-y-5 rounded-xl p-5 sm:p-6">
+            <SectionTitle icon={BookOpen}>Usage</SectionTitle>
+            {hook.usage ? (
+              <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{hook.usage}</p>
+            ) : null}
+            <DemoFrame key={hook.path} code={demoCode}>
+              {Demo ? <Demo /> : null}
+            </DemoFrame>
           </section>
 
-          {hook.features && hook.features.length > 0 && (
-            <section className="docs-card rounded-xl p-5 sm:p-6">
-              <div className="mb-4 flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-primary" />
-                <h2 className="text-xl font-semibold tracking-tight">Features</h2>
-              </div>
-              <ul className="grid gap-2 sm:grid-cols-2">
-                {hook.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
           {hook.examples && hook.examples.length > 0 && (
-            <section className="docs-card rounded-xl p-5 sm:p-6">
-              <div className="mb-4 flex items-center gap-2">
-                <Zap className="h-4 w-4 text-primary" />
-                <h2 className="text-xl font-semibold tracking-tight">Examples</h2>
-              </div>
-              <div className="space-y-6">
+            <section className="docs-card space-y-5 rounded-xl p-5 sm:p-6">
+              <SectionTitle icon={Zap}>Examples</SectionTitle>
+              <div className="space-y-8">
                 {hook.examples.map((example) => (
                   <div key={example.title} className="space-y-3">
                     <div>
@@ -84,19 +76,17 @@ const HookDetail: React.FC = () => {
           <APIReference api={hook.api} />
 
           {hook.dependencies && hook.dependencies.length > 0 && (
-            <Card className="border-border/80 shadow-none">
-              <CardHeader>
-                <CardTitle className="text-base">Dependencies</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
+            <section className="docs-card space-y-5 rounded-xl p-5 sm:p-6">
+              <SectionTitle icon={Package}>Dependencies</SectionTitle>
+              <div className="space-y-2">
                 {hook.dependencies.map((dep) => (
                   <div key={dep} className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                     <code className="font-mono text-sm">{dep}</code>
                   </div>
                 ))}
-              </CardContent>
-            </Card>
+              </div>
+            </section>
           )}
         </div>
 

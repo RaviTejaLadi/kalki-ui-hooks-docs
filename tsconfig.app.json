@@ -24,7 +24,8 @@
     "noUncheckedSideEffectImports": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "kalki-ui-hooks": ["../kalki-ui-hooks/src/index.ts"]
     }
   },
   "include": ["src"]
