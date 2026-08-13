@@ -1,4 +1,4 @@
-import type { HookData } from "@/types/HookData";
+import type { HookData } from '@/types/HookData';
 
 export const networkHooks: HookData[] = [
   {

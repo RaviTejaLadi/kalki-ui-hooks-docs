@@ -1,7 +1,6 @@
 // Import all category hooks
 import { stateManagementHooks } from './categories/stateManagement/stateManagement';
 import { performanceHooks } from './categories/performance';
-import { reactBuiltInHooks } from './categories/reactBuiltIn';
 import { domEventsHooks } from './categories/domEvents';
 import { responsiveHooks } from './categories/responsive';
 import { networkHooks } from './categories/network';
@@ -18,7 +17,6 @@ import type { HookData } from '@/types/HookData';
 export const hooksData: HookData[] = [
   ...stateManagementHooks,
   ...performanceHooks,
-  ...reactBuiltInHooks,
   ...domEventsHooks,
   ...responsiveHooks,
   ...networkHooks,

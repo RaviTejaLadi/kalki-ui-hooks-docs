@@ -1,150 +1,263 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
-@import "tailwindcss";
-@import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
-  --radius: 0.625rem;
-  /* Ocean Blue Light Theme */
-  --background: oklch(0.98 0.01 240); /* Very light ocean blue */
-  --foreground: oklch(0.15 0.02 240); /* Deep ocean blue */
-  --card: oklch(0.99 0.005 240); /* Almost white with ocean tint */
-  --card-foreground: oklch(0.15 0.02 240);
-  --popover: oklch(0.99 0.005 240);
-  --popover-foreground: oklch(0.15 0.02 240);
-  --primary: oklch(0.45 0.15 240); /* Ocean blue */
-  --primary-foreground: oklch(0.98 0.01 240);
-  --secondary: oklch(0.92 0.05 240); /* Light ocean blue */
-  --secondary-foreground: oklch(0.25 0.05 240);
-  --muted: oklch(0.94 0.03 240); /* Muted ocean blue */
-  --muted-foreground: oklch(0.5 0.05 240);
-  --accent: oklch(0.88 0.08 240); /* Accent ocean blue */
-  --accent-foreground: oklch(0.2 0.05 240);
-  --destructive: oklch(0.6 0.2 15); /* Coral red for contrast */
-  --border: oklch(0.88 0.05 240); /* Ocean blue border */
-  --input: oklch(0.92 0.03 240); /* Ocean blue input */
-  --ring: oklch(0.45 0.15 240); /* Ocean blue ring */
-  --chart-1: oklch(0.5 0.15 240); /* Ocean blue */
-  --chart-2: oklch(0.6 0.12 200); /* Teal */
-  --chart-3: oklch(0.4 0.1 280); /* Deep blue */
-  --chart-4: oklch(0.7 0.1 180); /* Cyan */
-  --chart-5: oklch(0.55 0.12 220); /* Light blue */
-  --sidebar: oklch(0.96 0.02 240); /* Light ocean sidebar */
-  --sidebar-foreground: oklch(0.2 0.03 240);
-  --sidebar-primary: oklch(0.45 0.15 240);
-  --sidebar-primary-foreground: oklch(0.98 0.01 240);
-  --sidebar-accent: oklch(0.9 0.05 240);
-  --sidebar-accent-foreground: oklch(0.25 0.05 240);
-  --sidebar-border: oklch(0.88 0.05 240);
-  --sidebar-ring: oklch(0.45 0.15 240);
+.cm-gutters {
+  padding: 0px;
+  background: inherit !important;
 }
 
-.dark {
-  /* Ocean Blue Dark Theme */
-  --background: oklch(0.08 0.02 240); /* Deep ocean blue */
-  --foreground: oklch(0.95 0.01 240); /* Light ocean blue */
-  --card: oklch(0.12 0.03 240); /* Dark ocean card */
-  --card-foreground: oklch(0.9 0.02 240);
-  --popover: oklch(0.12 0.03 240);
-  --popover-foreground: oklch(0.9 0.02 240);
-  --primary: oklch(0.6 0.15 240); /* Bright ocean blue */
-  --primary-foreground: oklch(0.08 0.02 240);
-  --secondary: oklch(0.18 0.05 240); /* Dark ocean secondary */
-  --secondary-foreground: oklch(0.85 0.03 240);
-  --muted: oklch(0.15 0.03 240); /* Muted dark ocean */
-  --muted-foreground: oklch(0.6 0.05 240);
-  --accent: oklch(0.25 0.08 240); /* Accent dark ocean */
-  --accent-foreground: oklch(0.9 0.02 240);
-  --destructive: oklch(0.7 0.2 15); /* Coral red for contrast */
-  --border: oklch(0.2 0.05 240); /* Ocean blue border */
-  --input: oklch(0.15 0.03 240); /* Ocean blue input */
-  --ring: oklch(0.6 0.15 240); /* Ocean blue ring */
-  --chart-1: oklch(0.6 0.15 240); /* Ocean blue */
-  --chart-2: oklch(0.7 0.12 200); /* Teal */
-  --chart-3: oklch(0.5 0.1 280); /* Deep blue */
-  --chart-4: oklch(0.8 0.1 180); /* Cyan */
-  --chart-5: oklch(0.65 0.12 220); /* Light blue */
-  --sidebar: oklch(0.1 0.02 240); /* Dark ocean sidebar */
-  --sidebar-foreground: oklch(0.85 0.02 240);
-  --sidebar-primary: oklch(0.6 0.15 240);
-  --sidebar-primary-foreground: oklch(0.08 0.02 240);
-  --sidebar-accent: oklch(0.18 0.05 240);
-  --sidebar-accent-foreground: oklch(0.85 0.03 240);
-  --sidebar-border: oklch(0.2 0.05 240);
-  --sidebar-ring: oklch(0.6 0.15 240);
+/*
+ * Theme tokens MUST stay unlayered.
+ * Unlayered :root rules beat @layer base, matching kalki-ui docs.
+ */
+:root {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --background: 210 25% 98%;
+  --foreground: 222 30% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 30% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 30% 12%;
+  --muted: 210 20% 94%;
+  --muted-foreground: 215 14% 40%;
+  --accent: 210 20% 94%;
+  --accent-foreground: 222 30% 12%;
+
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #475569;
+  --secondary-foreground: #ffffff;
+  --success: #059669;
+  --success-foreground: #ffffff;
+  --danger: #e11d48;
+  --danger-foreground: #ffffff;
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+  --info: #0284c7;
+  --info-foreground: #ffffff;
+  --help: #7c3aed;
+  --help-foreground: #ffffff;
+  --light: #f1f5f9;
+  --light-foreground: #0f172a;
+  --dark: #0f172a;
+  --dark-foreground: #ffffff;
+
+  --border: 214 24% 86%;
+  --input: 214 24% 86%;
+  --ring: 221 83% 53%;
+  --radius: 0.5rem;
+  --icon-color: #334155;
+  --hero-glow: 221 83% 53%;
+  --code-surface: 210 20% 96%;
+}
+
+html.dark {
+  --background: 222 28% 7%;
+  --foreground: 210 25% 96%;
+  --card: 222 24% 9%;
+  --card-foreground: 210 25% 96%;
+  --popover: 222 24% 9%;
+  --popover-foreground: 210 25% 96%;
+  --muted: 217 20% 14%;
+  --muted-foreground: 215 14% 68%;
+  --accent: 217 20% 14%;
+  --accent-foreground: 210 25% 96%;
+
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #64748b;
+  --secondary-foreground: #ffffff;
+  --success: #10b981;
+  --success-foreground: #052e1c;
+  --danger: #f43f5e;
+  --danger-foreground: #ffffff;
+  --warning: #f59e0b;
+  --warning-foreground: #1c1403;
+  --info: #38bdf8;
+  --info-foreground: #0c1a24;
+  --help: #8b5cf6;
+  --help-foreground: #ffffff;
+  --light: #1e293b;
+  --light-foreground: #f8fafc;
+  --dark: #020617;
+  --dark-foreground: #f8fafc;
+
+  --border: 217 18% 20%;
+  --input: 217 18% 20%;
+  --ring: 213 94% 68%;
+  --icon-color: #cbd5e1;
+  --hero-glow: 213 94% 68%;
+  --code-surface: 222 24% 11%;
 }
 
 @theme inline {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: var(--danger);
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-help: var(--help);
+  --color-help-foreground: var(--help-foreground);
+  --color-light: var(--light);
+  --color-light-foreground: var(--light-foreground);
+  --color-dark: var(--dark);
+  --color-dark-foreground: var(--dark-foreground);
 }
 
-
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-  }
-
   ::-webkit-scrollbar {
     width: 6px;
-    /* slim */
+    height: 6px;
   }
 
   ::-webkit-scrollbar-track {
     background: transparent;
-    /* hides track */
   }
 
   ::-webkit-scrollbar-thumb {
-    background-color: oklch(0.5 0.1 240 / 0.4);
-    /* ocean blue subtle */
-    border-radius: 10px;
-    /* rounded edges */
+    background: hsl(var(--border));
+    border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-color: oklch(0.5 0.1 240 / 0.6);
-    /* slightly more opaque on hover */
+    background: var(--icon-color);
   }
 
-  /* Firefox */
   * {
     scrollbar-width: thin;
-    scrollbar-color: oklch(0.5 0.1 240 / 0.4) transparent;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  *,
+  *::before,
+  *::after {
+    @apply box-border;
+  }
+
+  html {
+    @apply overflow-x-hidden bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 3.5rem;
+  }
+
+  body {
+    @apply min-h-screen overflow-x-hidden bg-background font-sans text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings:
+      'ss01' on,
+      'cv11' on;
+  }
+
+  #root {
+    @apply min-h-screen bg-background text-foreground;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
+    color: hsl(var(--foreground));
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-reveal {
+  animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    max-width: 1280px;
+  }
+
+  .docs-surface {
+    @apply border border-border/80 bg-card shadow-sm;
+  }
+
+  .docs-card {
+    @apply border border-border/70 bg-card text-card-foreground shadow-sm dark:bg-card;
+  }
+
+  .docs-link {
+    @apply text-primary underline-offset-4 transition-colors hover:underline;
+  }
+
+  .section-muted {
+    @apply relative border-y border-border/60 bg-muted/40;
+  }
+
+  .section-muted::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(hsl(var(--foreground) / 0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+    opacity: 0.55;
+  }
+
+  html.dark .section-muted::before {
+    opacity: 0.28;
   }
 }

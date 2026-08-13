@@ -1,80 +1,81 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
+import { Badge, Table, TableBody, TableCell, TableHead, TableRow } from 'kalki-ui';
 import type { HookAPI } from '@/types/HookAPI';
+
 interface APIReferenceProps {
   api?: HookAPI;
-
 }
+
 const APIReference = ({ api }: APIReferenceProps) => {
+  if (!api) return null;
+
   return (
-    <div className="space-y-6">
-      {/* API Reference */}
-      <div className="bg-card border border-border rounded-lg p-6">
-        <h3 className="text-lg font-semibold mb-4">API Reference</h3>
+    <section className="docs-card space-y-6 rounded-xl p-5 sm:p-6">
+      <h2 className="text-xl font-semibold tracking-tight text-foreground">API Reference</h2>
 
-        {/* Parameters Table */}
-        <div className="mb-6">
-          <h4 className="font-medium text-foreground mb-3">Parameters</h4>
-          {api && (
-            <div className="rounded-md border">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Required</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Default</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {api.parameters.map((param, index) => (
-                    <TableRow key={index}>
-                      <TableCell className="font-mono font-medium">{param.name}</TableCell>
-                      <TableCell>
-                        <Badge variant={param.required ? 'destructive' : 'secondary'} className="text-xs">
-                          {param.required ? 'required' : 'optional'}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="font-mono text-muted-foreground">{param.type}</TableCell>
-                      <TableCell className="font-mono text-muted-foreground">{param.default || '-'}</TableCell>
-                      <TableCell className="text-muted-foreground">{param.description}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          )}
-        </div>
-
-        {/* Returns Table */}
-        <div>
-          <h4 className="font-medium text-foreground mb-3">Returns</h4>
-          {api && (
-            <div className="rounded-md border">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead>Description</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {api.returns.map((ret, index) => (
-                    <TableRow key={index}>
-                      <TableCell className="font-mono font-medium">{ret.name}</TableCell>
-                      <TableCell className="font-mono text-muted-foreground">{ret.type}</TableCell>
-                      <TableCell className="text-muted-foreground">{ret.description}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          )}
-        </div>
+      <div>
+        <h3 className="mb-3 text-sm font-semibold text-foreground">Parameters</h3>
+        {api.parameters.length === 0 ? (
+          <p className="text-sm text-muted-foreground">This hook takes no parameters.</p>
+        ) : (
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableCell isHeader>Name</TableCell>
+                <TableCell isHeader>Required</TableCell>
+                <TableCell isHeader>Type</TableCell>
+                <TableCell isHeader>Default</TableCell>
+                <TableCell isHeader>Description</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {api.parameters.map((param) => (
+                <TableRow key={param.name}>
+                  <TableCell className="font-mono font-medium">{param.name}</TableCell>
+                  <TableCell>
+                    <Badge variant={param.required ? 'danger' : 'light'} size="sm" className="m-0">
+                      {param.required ? 'required' : 'optional'}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <code className="rounded-md bg-primary/10 px-1.5 py-0.5 font-mono text-[11px] text-primary">
+                      {param.type}
+                    </code>
+                  </TableCell>
+                  <TableCell className="font-mono text-muted-foreground">{param.default || '—'}</TableCell>
+                  <TableCell className="text-muted-foreground">{param.description}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
       </div>
-    </div>
+
+      <div>
+        <h3 className="mb-3 text-sm font-semibold text-foreground">Returns</h3>
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableCell isHeader>Name</TableCell>
+              <TableCell isHeader>Type</TableCell>
+              <TableCell isHeader>Description</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {api.returns.map((ret) => (
+              <TableRow key={ret.name}>
+                <TableCell className="font-mono font-medium">{ret.name}</TableCell>
+                <TableCell>
+                  <code className="rounded-md bg-primary/10 px-1.5 py-0.5 font-mono text-[11px] text-primary">
+                    {ret.type}
+                  </code>
+                </TableCell>
+                <TableCell className="text-muted-foreground">{ret.description}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </section>
   );
 };
 

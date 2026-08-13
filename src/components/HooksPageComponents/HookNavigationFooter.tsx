@@ -1,45 +1,44 @@
 import type { HookData } from '@/types/HookData';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-interface HookNavigationFooter {
-  prevHook: HookData;
-  nextHook: HookData;
+interface HookNavigationFooterProps {
+  prevHook: HookData | null;
+  nextHook: HookData | null;
 }
-const HookNavigationFooter = ({ prevHook, nextHook }: HookNavigationFooter) => {
-  return (
-    <div className="mt-16 pt-8 border-t border-border">
-      <div className="flex items-center justify-between ">
-        {prevHook ? (
-          <Link
-            to={`/hooks/${prevHook.path}`}
-            className="flex items-center gap-2 text-muted-foreground hover:text-foreground hover:bg-muted p-3 rounded-lg transition-colors group"
-          >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <div className="text-right">
-              <p className="text-sm text-muted-foreground">Previous</p>
-              <p className="font-medium">{prevHook.name}</p>
-            </div>
-          </Link>
-        ) : (
-          <div></div>
-        )}
 
-        {nextHook ? (
-          <Link
-            to={`/hooks/${nextHook.path}`}
-            className="flex items-center gap-2 text-muted-foreground hover:text-foreground hover:bg-muted p-3 rounded-lg transition-colors group"
-          >
-            <div className="text-left">
-              <p className="text-sm text-muted-foreground">Next</p>
-              <p className="font-medium">{nextHook.name}</p>
-            </div>
-            <ArrowLeft className="w-4 h-4 rotate-180 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        ) : (
-          <div></div>
-        )}
-      </div>
+const HookNavigationFooter = ({ prevHook, nextHook }: HookNavigationFooterProps) => {
+  return (
+    <div className="mt-12 grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
+      {prevHook ? (
+        <Link
+          to={`/hooks/${prevHook.path}`}
+          className="group flex items-center gap-3 rounded-xl border border-border/70 bg-card p-4 transition-colors hover:border-primary/30 hover:bg-muted/30"
+        >
+          <ArrowLeft className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-x-0.5" />
+          <div>
+            <p className="text-xs text-muted-foreground">Previous</p>
+            <p className="font-medium text-foreground">{prevHook.name}</p>
+          </div>
+        </Link>
+      ) : (
+        <div />
+      )}
+
+      {nextHook ? (
+        <Link
+          to={`/hooks/${nextHook.path}`}
+          className="group flex items-center justify-end gap-3 rounded-xl border border-border/70 bg-card p-4 text-right transition-colors hover:border-primary/30 hover:bg-muted/30"
+        >
+          <div>
+            <p className="text-xs text-muted-foreground">Next</p>
+            <p className="font-medium text-foreground">{nextHook.name}</p>
+          </div>
+          <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      ) : (
+        <div />
+      )}
     </div>
   );
 };

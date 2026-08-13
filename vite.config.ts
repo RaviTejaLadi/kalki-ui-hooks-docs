@@ -9,6 +9,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      'kalki-ui/styles.css': path.resolve(__dirname, 'node_modules/kalki-ui/dist/kalki-ui.css'),
     },
   },
   server: {
