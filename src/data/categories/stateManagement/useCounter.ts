@@ -1,41 +1,50 @@
-export const useCounter = {
+import type { HookData } from '@/types/HookData';
+
+export const useCounter: HookData = {
   name: 'useCounter',
   path: 'use-counter',
-  description: 'A React hook to manage numeric state with increment, decrement, and reset helpers.',
+  description:
+    'Numeric state with increment, decrement, set, and reset. Optional min, max, and step clamp every write.',
   category: 'State Management',
   icon: '🔢',
-  installation: 'npm install @kalki-ui/hooks\n# or\nyarn add @kalki-ui/hooks',
-  code: `import { useCounter } from '@kalki-ui/hooks';
-  
-  function MyComponent() {
-    const { count, increment, decrement, reset } = useCounter(0);
-  
-    return (
-      <div>
-        <p>{count}</p>
-        <button onClick={increment}>+1</button>
-        <button onClick={decrement}>-1</button>
-        <button onClick={reset}>Reset</button>
-      </div>
-    );
-  }`,
+  code: `import { useCounter } from 'kalki-ui-hooks';
+
+function Quantity() {
+  const { count, increment, decrement, reset, set } = useCounter(1, {
+    min: 1,
+    max: 10,
+    step: 1,
+  });
+
+  return (
+    <div>
+      <p>{count}</p>
+      <button onClick={decrement}>-</button>
+      <button onClick={increment}>+</button>
+      <button onClick={() => set(5)}>Set 5</button>
+      <button onClick={reset}>Reset</button>
+    </div>
+  );
+}`,
   usage:
-    'The useCounter hook provides a numeric state with common operations like increment, decrement, and reset. It supports bounds and step size.',
+    'count starts at initialValue (default 0), clamped into min/max when those options are set. increment and decrement move by step (default 1) and never cross the bounds. set(value) also clamps. reset() restores the clamped initial value. Use it for quantity pickers, pagination, and scores.',
   examples: [
     {
-      title: 'Basic Counter',
-      description: 'Simple counter with increment and decrement',
-      code: `const { count, increment, decrement } = useCounter(0);`,
+      title: 'Bounded quantity',
+      description: 'Never go below 0 or above 10.',
+      code: `const { count, increment, decrement } = useCounter(0, { min: 0, max: 10 });`,
     },
     {
-      title: 'With Bounds',
-      description: 'Restrict counter between min and max values',
-      code: `const { count, increment } = useCounter(0, { min: 0, max: 10 });`,
+      title: 'Custom step',
+      description: 'Jump by 5 on each click.',
+      code: `const { count, increment } = useCounter(0, { step: 5, max: 100 });`,
     },
     {
-      title: 'Step Size',
-      description: 'Increment or decrement by a custom step',
-      code: `const { count, increment } = useCounter(0, { step: 5 });`,
+      title: 'Jump to a value',
+      description: 'set still respects min and max.',
+      code: `const { set, reset } = useCounter(0, { min: 0, max: 10 });
+set(99); // becomes 10
+reset();`,
     },
   ],
   api: {
@@ -43,25 +52,44 @@ export const useCounter = {
       {
         name: 'initialValue',
         type: 'number',
-        description: 'Initial counter value',
+        description: 'Starting count, clamped into min/max.',
         required: false,
         default: '0',
       },
       {
-        name: 'options',
-        type: '{ min?: number, max?: number, step?: number }',
-        description: 'Optional configuration for bounds and step size',
+        name: 'options.min',
+        type: 'number',
+        description: 'Lower bound.',
         required: false,
+        default: '-Infinity',
+      },
+      {
+        name: 'options.max',
+        type: 'number',
+        description: 'Upper bound.',
+        required: false,
+        default: 'Infinity',
+      },
+      {
+        name: 'options.step',
+        type: 'number',
+        description: 'Amount added or subtracted by increment/decrement.',
+        required: false,
+        default: '1',
       },
     ],
     returns: [
-      { name: 'count', type: 'number', description: 'Current counter value' },
-      { name: 'increment', type: '() => void', description: 'Increase by step' },
-      { name: 'decrement', type: '() => void', description: 'Decrease by step' },
-      { name: 'set', type: '(value: number) => void', description: 'Set counter to a value' },
-      { name: 'reset', type: '() => void', description: 'Reset to initial value' },
+      { name: 'count', type: 'number', description: 'Current counter value.' },
+      { name: 'increment', type: '() => void', description: 'Increase by step, clamped to max.' },
+      { name: 'decrement', type: '() => void', description: 'Decrease by step, clamped to min.' },
+      { name: 'set', type: '(value: number) => void', description: 'Set a value, clamped to min/max.' },
+      { name: 'reset', type: '() => void', description: 'Restore the clamped initial value.' },
     ],
   },
-  features: ['➕ Increment', '➖ Decrement', '🔄 Reset', '⚡ Step & bounds support'],
-  tags: ['counter', 'number', 'state', 'increment', 'decrement'],
+  features: [
+    'min, max, and step',
+    'Clamped set and reset',
+    'Stable increment/decrement callbacks',
+  ],
+  tags: ['counter', 'number', 'state', 'bounds'],
 };

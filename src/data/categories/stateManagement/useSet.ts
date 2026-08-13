@@ -1,40 +1,51 @@
-export const useSet = {
+import type { HookData } from '@/types/HookData';
+
+export const useSet: HookData = {
   name: 'useSet',
   path: 'use-set',
-  description: 'A React hook to manage a Set data structure with reactive updates and helper methods.',
+  description:
+    'Reactive Set state with add, delete, toggle, membership helpers, and batch add/delete. Each update clones the Set so React re-renders.',
   category: 'State Management',
   icon: '📦',
-  installation: 'npm install @kalki-ui/hooks\n# or\nyarn add @kalki-ui/hooks',
-  code: `import { useSet } from '@kalki-ui/hooks';
-  
-  function MyComponent() {
-    const { set, add, has, delete: remove } = useSet<number>();
-  
-    return (
-      <div>
-        <button onClick={() => add(1)}>Add 1</button>
-        <button onClick={() => remove(1)}>Remove 1</button>
-        <p>Has 1: {has(1) ? 'Yes' : 'No'}</p>
-      </div>
-    );
-  }`,
+  code: `import { useSet } from 'kalki-ui-hooks';
+
+function TagSelector() {
+  const { has, toggle, toArray, clear } = useSet<string>(['react', 'typescript']);
+  const available = ['react', 'typescript', 'javascript', 'node'];
+
+  return (
+    <div>
+      {available.map((tag) => (
+        <button key={tag} onClick={() => toggle(tag)}>
+          {tag} {has(tag) ? '✓' : ''}
+        </button>
+      ))}
+      <p>{toArray().join(', ') || 'None selected'}</p>
+      <button onClick={clear}>Clear</button>
+    </div>
+  );
+}`,
   usage:
-    'The useSet hook provides a reactive Set state with convenient methods for adding, removing, toggling, and checking items.',
+    'Initialize with an array or a Set. add, delete, and toggle copy the Set before changing it. delete is a reserved word — rename it when destructuring. toArray() is handy for rendering. addMultiple and deleteMultiple apply a batch in one render. isSubsetOf / isSupersetOf compare against another Set. reset() restores the initial values; clear() empties the Set.',
   examples: [
     {
-      title: 'Basic Set',
-      description: 'Initialize and add values',
-      code: `const { set, add } = useSet([1, 2, 3]);`,
+      title: 'Toggle tags',
+      description: 'Add a value if missing, remove it if present.',
+      code: `const { toggle, has, toArray } = useSet<string>(['react']);
+toggle('typescript');`,
     },
     {
-      title: 'Check Membership',
-      description: 'Check if a value exists in the set',
-      code: `const { has } = useSet<string>();`,
+      title: 'Batch add and remove',
+      description: 'Apply several changes in one update.',
+      code: `const { addMultiple, deleteMultiple } = useSet<number>([1]);
+addMultiple([2, 3]);
+deleteMultiple([1, 2]);`,
     },
     {
-      title: 'Toggle Values',
-      description: 'Toggle values in the set',
-      code: `const { toggle } = useSet<number>();`,
+      title: 'Subset check',
+      description: 'Compare the current set with another collection.',
+      code: `const { isSubsetOf, isSupersetOf } = useSet(['a', 'b']);
+isSubsetOf(new Set(['a', 'b', 'c'])); // true`,
     },
   ],
   api: {
@@ -42,28 +53,33 @@ export const useSet = {
       {
         name: 'initialValues',
         type: 'T[] | Set<T>',
-        description: 'Initial values for the set',
+        description: 'Initial values for the set.',
         required: false,
         default: '[]',
       },
     ],
     returns: [
-      { name: 'set', type: 'Set<T>', description: 'Current Set state' },
-      { name: 'add', type: '(value: T) => void', description: 'Add value' },
-      { name: 'has', type: '(value: T) => boolean', description: 'Check existence' },
-      { name: 'delete', type: '(value: T) => boolean', description: 'Delete value' },
-      { name: 'toggle', type: '(value: T) => void', description: 'Toggle value' },
-      { name: 'clear', type: '() => void', description: 'Clear set' },
-      { name: 'size', type: 'number', description: 'Set size' },
-      { name: 'values', type: '() => IterableIterator<T>', description: 'Iterator of values' },
-      { name: 'toArray', type: '() => T[]', description: 'Convert to array' },
-      { name: 'reset', type: '() => void', description: 'Reset to initial values' },
-      { name: 'addMultiple', type: '(values: T[] | Set<T>) => void', description: 'Batch add values' },
-      { name: 'deleteMultiple', type: '(values: T[] | Set<T>) => void', description: 'Batch delete values' },
-      { name: 'isSubsetOf', type: '(other: Set<T>) => boolean', description: 'Check subset' },
-      { name: 'isSupersetOf', type: '(other: Set<T>) => boolean', description: 'Check superset' },
+      { name: 'set', type: 'Set<T>', description: 'Current Set instance.' },
+      { name: 'add', type: '(value: T) => void', description: 'Add a value.' },
+      { name: 'has', type: '(value: T) => boolean', description: 'Whether the value exists.' },
+      { name: 'delete', type: '(value: T) => boolean', description: 'Remove a value. Rename when destructuring.' },
+      { name: 'toggle', type: '(value: T) => void', description: 'Add if missing, remove if present.' },
+      { name: 'clear', type: '() => void', description: 'Remove all values.' },
+      { name: 'size', type: 'number', description: 'Number of values.' },
+      { name: 'values', type: '() => IterableIterator<T>', description: 'Iterator of values.' },
+      { name: 'toArray', type: '() => T[]', description: 'Convert the set to an array.' },
+      { name: 'reset', type: '() => void', description: 'Restore the initial values.' },
+      { name: 'addMultiple', type: '(values: T[] | Set<T>) => void', description: 'Add many values in one update.' },
+      { name: 'deleteMultiple', type: '(values: T[] | Set<T>) => void', description: 'Remove many values in one update.' },
+      { name: 'isSubsetOf', type: '(other: Set<T>) => boolean', description: 'True if every value exists in other.' },
+      { name: 'isSupersetOf', type: '(other: Set<T>) => boolean', description: 'True if every value in other exists here.' },
     ],
   },
-  features: ['📦 Full Set API', '🔄 Reactive updates', '⚡ TypeScript generics'],
+  features: [
+    'toggle for selection UIs',
+    'Batch add and delete',
+    'Subset and superset helpers',
+    'toArray for rendering',
+  ],
   tags: ['set', 'collection', 'state', 'unique'],
 };

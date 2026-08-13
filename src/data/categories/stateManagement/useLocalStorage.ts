@@ -1,80 +1,72 @@
-export const useLocalStorage = {
+import type { HookData } from '@/types/HookData';
+
+export const useLocalStorage: HookData = {
   name: 'useLocalStorage',
   path: 'use-local-storage',
   description:
-    'A React hook that provides a simple way to persist state in localStorage with automatic serialization, error handling, and SSR safety.',
+    'useState synced to localStorage. JSON serialization, SSR-safe reads, and a setter that accepts a value or an updater function.',
   category: 'State Management',
   icon: '💾',
-  installation: 'npm install @kalki-ui/hooks\n# or\nyarn add @kalki-ui/hooks',
-  code: `import { useLocalStorage } from '@kalki-ui/hooks';
+  code: `import { useLocalStorage } from 'kalki-ui-hooks';
 
-function MyComponent() {
-  const [value, setValue] = useLocalStorage('my-key', 'default');
-  
+function ThemePicker() {
+  const [theme, setTheme] = useLocalStorage<'light' | 'dark'>('theme', 'light');
+
   return (
-    <input 
-      value={value} 
-      onChange={(e) => setValue(e.target.value)} 
-    />
+    <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
+      {theme}
+    </button>
   );
 }`,
   usage:
-    'The useLocalStorage hook automatically syncs your component state with localStorage. It handles serialization, error cases, and provides a clean API similar to useState.',
+    'The API matches useState: const [value, setValue] = useLocalStorage(key, initialValue). On the first client render the hook reads JSON from localStorage; if the key is missing or parsing fails it uses initialValue. Every later change is stringified back to localStorage. The setter accepts a value or (prev) => next, same as useState. SSR returns initialValue because window is missing. Quota and private-mode errors are caught and logged rather than thrown. Data persists across tabs and sessions until the user clears site data — it does not sync live across tabs.',
   examples: [
     {
-      title: 'Basic Usage',
-      description: 'Store and retrieve a simple string value',
+      title: 'Persist a string',
+      description: 'Same usage as useState, with a storage key.',
       code: `const [username, setUsername] = useLocalStorage('username', 'Guest');`,
     },
     {
-      title: 'Complex Objects',
-      description: 'Store complex objects with automatic serialization',
-      code: `const [user, setUser] = useLocalStorage('user', {
-  name: 'John',
-  preferences: { theme: 'dark' }
+      title: 'Typed objects',
+      description: 'Pass a generic for complex values.',
+      code: `type User = { name: string; age: number };
+
+const [user, setUser] = useLocalStorage<User>('user', {
+  name: '',
+  age: 0,
 });`,
     },
     {
-      title: 'Arrays',
-      description: 'Persist array data across sessions',
-      code: `const [todos, setTodos] = useLocalStorage('todos', []);`,
+      title: 'Updater function',
+      description: 'Derive the next value from the previous one.',
+      code: `const [count, setCount] = useLocalStorage('count', 0);
+setCount((n) => n + 1);`,
     },
   ],
   api: {
     parameters: [
+      { name: 'key', type: 'string', description: 'localStorage key.', required: true },
       {
-        name: 'key',
-        type: 'string',
-        description: 'The localStorage key to use for storage',
-        required: true,
-      },
-      {
-        name: 'defaultValue',
+        name: 'initialValue',
         type: 'T',
-        description: "Initial value if the key doesn't exist in localStorage",
-        required: false,
-        default: 'undefined',
+        description: 'Fallback when the key is missing or cannot be parsed.',
+        required: true,
       },
     ],
     returns: [
-      {
-        name: 'value',
-        type: 'T',
-        description: 'Current value from localStorage or the default value',
-      },
+      { name: 'value', type: 'T', description: 'Current value from state (initialized from localStorage).' },
       {
         name: 'setValue',
-        type: '(value: T | ((prev: T) => T)) => void',
-        description: 'Function to update the value in both state and localStorage',
+        type: 'React.Dispatch<React.SetStateAction<T>>',
+        description: 'Update state and persist JSON to localStorage.',
       },
     ],
   },
   features: [
-    '🔄 Auto-sync with localStorage',
-    '🛡️ Error safe and SSR compatible',
-    '⚡ TypeScript support',
-    '🎯 Automatic serialization',
-    '🧹 Cleanup on unmount',
+    'useState-compatible setter',
+    'JSON serialize / deserialize',
+    'SSR-safe',
+    'Errors are caught, not thrown',
   ],
-  tags: ['localStorage', 'persistence', 'state', 'storage'],
+  tags: ['localStorage', 'persistence', 'state', 'ssr'],
 };

@@ -7,7 +7,6 @@ export interface HookData {
   description: string;
   category: string;
   icon: string;
-  installation?: string;
   code?: string;
   usage?: string;
   examples?: HookExample[];

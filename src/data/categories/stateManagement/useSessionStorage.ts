@@ -1,80 +1,64 @@
-export const useSessionStorage = {
+import type { HookData } from '@/types/HookData';
+
+export const useSessionStorage: HookData = {
   name: 'useSessionStorage',
   path: 'use-session-storage',
   description:
-    'A React hook that provides a simple way to persist state in sessionStorage with automatic serialization, error handling, and SSR safety.',
+    'useState synced to sessionStorage. Same API as useLocalStorage, but the value lasts only for the current tab session.',
   category: 'State Management',
   icon: '🗂️',
-  installation: 'npm install @kalki-ui/hooks\n# or\nyarn add @kalki-ui/hooks',
-  code: `import { useSessionStorage } from '@kalki-ui/hooks';
-  
-  function MyComponent() {
-    const [value, setValue] = useSessionStorage('my-key', 'default');
-    
-    return (
-      <input 
-        value={value} 
-        onChange={(e) => setValue(e.target.value)} 
-      />
-    );
-  }`,
+  code: `import { useSessionStorage } from 'kalki-ui-hooks';
+
+function WizardDraft() {
+  const [step, setStep] = useSessionStorage('wizard-step', 0);
+
+  return (
+    <div>
+      <p>Step {step + 1}</p>
+      <button onClick={() => setStep((n) => n + 1)}>Next</button>
+    </div>
+  );
+}`,
   usage:
-    'The useSessionStorage hook automatically syncs your component state with sessionStorage. It handles serialization, error cases, and provides a clean API similar to useState.',
+    'Use this instead of useLocalStorage when the data should die with the tab: drafts, wizard progress, one-off filters. The API is identical: JSON serialization, a useState-style setter, SSR-safe reads, and try/catch around storage access. Closing the tab or the browser clears sessionStorage; a refresh in the same tab keeps it.',
   examples: [
     {
-      title: 'Basic Usage',
-      description: 'Store and retrieve a simple string value in sessionStorage',
-      code: `const [username, setUsername] = useSessionStorage('username', 'Guest');`,
+      title: 'Tab-scoped counter',
+      description: 'Survives refresh, not a new tab.',
+      code: `const [count, setCount] = useSessionStorage('counter', 0);
+setCount((n) => n + 1);`,
     },
     {
-      title: 'Complex Objects',
-      description: 'Store objects with automatic serialization',
-      code: `const [user, setUser] = useSessionStorage('user', {
-    name: 'Alice',
-    loggedIn: true
-  });`,
-    },
-    {
-      title: 'Arrays',
-      description: 'Persist arrays for the session',
-      code: `const [items, setItems] = useSessionStorage('items', []);`,
+      title: 'Temporary form draft',
+      description: 'Keep a draft while the user stays in this tab.',
+      code: `const [draft, setDraft] = useSessionStorage('compose', '');
+<textarea value={draft} onChange={(e) => setDraft(e.target.value)} />`,
     },
   ],
   api: {
     parameters: [
+      { name: 'key', type: 'string', description: 'sessionStorage key.', required: true },
       {
-        name: 'key',
-        type: 'string',
-        description: 'The sessionStorage key to use for storage',
-        required: true,
-      },
-      {
-        name: 'defaultValue',
+        name: 'initialValue',
         type: 'T',
-        description: "Initial value if the key doesn't exist in sessionStorage",
-        required: false,
-        default: 'undefined',
+        description: 'Fallback when the key is missing or cannot be parsed.',
+        required: true,
       },
     ],
     returns: [
-      {
-        name: 'value',
-        type: 'T',
-        description: 'Current value from sessionStorage or the default value',
-      },
+      { name: 'value', type: 'T', description: 'Current value from state (initialized from sessionStorage).' },
       {
         name: 'setValue',
-        type: '(value: T | ((prev: T) => T)) => void',
-        description: 'Function to update the value in both state and sessionStorage',
+        type: 'React.Dispatch<React.SetStateAction<T>>',
+        description: 'Update state and persist JSON to sessionStorage.',
       },
     ],
   },
   features: [
-    '🔄 Auto-sync with sessionStorage',
-    '🛡️ Error safe and SSR compatible',
-    '⚡ TypeScript support',
-    '🎯 Automatic serialization',
-    '⏳ Data clears automatically when the session ends',
+    'useState-compatible setter',
+    'JSON serialize / deserialize',
+    'Clears when the tab session ends',
+    'SSR-safe',
   ],
-  tags: ['sessionStorage', 'persistence', 'state', 'storage', 'temporary'],
+  tags: ['sessionStorage', 'persistence', 'state', 'tab'],
 };

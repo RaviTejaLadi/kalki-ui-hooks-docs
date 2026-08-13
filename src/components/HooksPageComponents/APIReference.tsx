@@ -52,28 +52,32 @@ const APIReference = ({ api }: APIReferenceProps) => {
 
       <div>
         <h3 className="mb-3 text-sm font-semibold text-foreground">Returns</h3>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell isHeader>Name</TableCell>
-              <TableCell isHeader>Type</TableCell>
-              <TableCell isHeader>Description</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {api.returns.map((ret) => (
-              <TableRow key={ret.name}>
-                <TableCell className="font-mono font-medium">{ret.name}</TableCell>
-                <TableCell>
-                  <code className="rounded-md bg-primary/10 px-1.5 py-0.5 font-mono text-[11px] text-primary">
-                    {ret.type}
-                  </code>
-                </TableCell>
-                <TableCell className="text-muted-foreground">{ret.description}</TableCell>
+        {api.returns.length === 0 ? (
+          <p className="text-sm text-muted-foreground">This hook does not return a value.</p>
+        ) : (
+          <Table>
+            <TableHead>
+              <TableRow>
+                <TableCell isHeader>Name</TableCell>
+                <TableCell isHeader>Type</TableCell>
+                <TableCell isHeader>Description</TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHead>
+            <TableBody>
+              {api.returns.map((ret) => (
+                <TableRow key={ret.name}>
+                  <TableCell className="font-mono font-medium">{ret.name}</TableCell>
+                  <TableCell>
+                    <code className="rounded-md bg-primary/10 px-1.5 py-0.5 font-mono text-[11px] text-primary">
+                      {ret.type}
+                    </code>
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">{ret.description}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { BookOpen, Code, Zap } from 'lucide-react';
+import { BookOpen, Sparkles, Zap } from 'lucide-react';
 import { Button, Card, CardContent, CardHeader, CardTitle } from 'kalki-ui';
 import { getHookByPath, hooksData } from '../data/hooksData';
 import { SyntaxHighlighter } from '../components/SyntaxHighLighter';
@@ -35,16 +35,6 @@ const HookDetail: React.FC = () => {
         <HeaderSection name={hook.name} category={hook.category} description={hook.description} />
 
         <div className="space-y-6">
-          {hook.installation && (
-            <section className="docs-card rounded-xl p-5 sm:p-6">
-              <div className="mb-4 flex items-center gap-2">
-                <Code className="h-4 w-4 text-primary" />
-                <h2 className="text-xl font-semibold tracking-tight">Installation</h2>
-              </div>
-              <SyntaxHighlighter code={hook.installation} />
-            </section>
-          )}
-
           <section className="docs-card rounded-xl p-5 sm:p-6">
             <div className="mb-4 flex items-center gap-2">
               <BookOpen className="h-4 w-4 text-primary" />
@@ -53,6 +43,23 @@ const HookDetail: React.FC = () => {
             {hook.usage && <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{hook.usage}</p>}
             {hook.code && <SyntaxHighlighter code={hook.code} />}
           </section>
+
+          {hook.features && hook.features.length > 0 && (
+            <section className="docs-card rounded-xl p-5 sm:p-6">
+              <div className="mb-4 flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-primary" />
+                <h2 className="text-xl font-semibold tracking-tight">Features</h2>
+              </div>
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {hook.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {hook.examples && hook.examples.length > 0 && (
             <section className="docs-card rounded-xl p-5 sm:p-6">

@@ -1,34 +1,44 @@
-export const usePrevious = {
+import type { HookData } from '@/types/HookData';
+
+export const usePrevious: HookData = {
   name: 'usePrevious',
   path: 'use-previous',
-  description: 'A React hook that lets you access the previous value of a prop or state for comparison.',
+  description:
+    'Return the value from the previous render. Undefined on the first render. Useful for comparisons, transitions, and change detection.',
   category: 'State Management',
   icon: '⬅️',
-  installation: 'npm install @kalki-ui/hooks\n# or\nyarn add @kalki-ui/hooks',
-  code: `import { usePrevious } from '@kalki-ui/hooks';
-  
-  function MyComponent({ value }) {
-    const prevValue = usePrevious(value);
-  
-    return <div>Previous: {prevValue}, Current: {value}</div>;
-  }`,
+  code: `import { useState } from 'react';
+import { usePrevious } from 'kalki-ui-hooks';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+  const prevCount = usePrevious(count);
+
+  return (
+    <div>
+      <p>Current: {count}</p>
+      <p>Previous: {prevCount ?? 'n/a'}</p>
+      <button onClick={() => setCount((c) => c + 1)}>Increment</button>
+    </div>
+  );
+}`,
   usage:
-    'The usePrevious hook returns the value from the previous render. Useful for comparisons or detecting changes.',
+    'usePrevious stores the last rendered value in a ref and updates it after paint, so during the current render you still see the previous one. On the first render it returns undefined — use ?? or a type guard. It works with any type: numbers, objects, or props. Combine it with an effect when you need to run logic only if a value actually changed.',
   examples: [
     {
-      title: 'Track Previous Prop',
-      description: 'Compare current and previous props',
-      code: `const prevCount = usePrevious(count);`,
+      title: 'Compare current and previous',
+      description: 'Show both values in the UI.',
+      code: `const prevCount = usePrevious(count);
+<p>{prevCount} → {count}</p>`,
     },
     {
-      title: 'Detect Value Changes',
-      description: 'Trigger effects when a value changes',
-      code: `const prevName = usePrevious(name);
-  useEffect(() => {
-    if (prevName !== name) {
-      console.log('Name changed!');
-    }
-  }, [name, prevName]);`,
+      title: 'Fetch when an id changes',
+      description: 'Skip work when the prop is unchanged.',
+      code: `const prevUserId = usePrevious(userId);
+
+useEffect(() => {
+  if (userId !== prevUserId) fetchUser(userId).then(setUser);
+}, [userId, prevUserId]);`,
     },
   ],
   api: {
@@ -36,7 +46,7 @@ export const usePrevious = {
       {
         name: 'value',
         type: 'T',
-        description: 'The value you want to track across renders',
+        description: 'Value to remember from the last render.',
         required: true,
       },
     ],
@@ -44,10 +54,14 @@ export const usePrevious = {
       {
         name: 'previousValue',
         type: 'T | undefined',
-        description: 'The value from the previous render, or undefined initially',
+        description: 'Value from the previous render, or undefined on the first render.',
       },
     ],
   },
-  features: ['📜 Tracks state or prop history', '🔍 Useful for comparisons', '🛡️ Works with any type'],
-  tags: ['state', 'previous', 'history', 'compare'],
+  features: [
+    'Works with any type',
+    'Undefined on first render',
+    'No extra re-render of its own',
+  ],
+  tags: ['previous', 'history', 'compare', 'state'],
 };
