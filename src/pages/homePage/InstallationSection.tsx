@@ -1,4 +1,5 @@
-import { Tab, Tabs } from 'kalki-ui';
+import { Button, Tab, Tabs } from 'kalki-ui';
+import { useToggle } from 'kalki-ui-hooks';
 import SectionHeader from '@/components/ui/SectionHeader';
 import CodeSnippet from '@/components/CodeSnippet';
 import { PACKAGE_NAME } from '@/lib/site';
@@ -42,6 +43,19 @@ const steps = [
   },
 ];
 
+const LiveTogglePreview = () => {
+  const { value, toggle } = useToggle(false);
+
+  return (
+    <div className="mt-4 flex items-center gap-3">
+      <Button size="sm" variant="outline" onClick={toggle}>
+        {value ? 'On' : 'Off'}
+      </Button>
+      <p className="text-xs text-muted-foreground">Try it — powered by useToggle</p>
+    </div>
+  );
+};
+
 const InstallationSection = () => {
   return (
     <section id="quick-start" className="container scroll-mt-14 py-20 sm:py-24">
@@ -79,7 +93,12 @@ const InstallationSection = () => {
 
                 {index === 1 && <CodeSnippet code={importSnippet} />}
 
-                {index === 2 && <CodeSnippet code={usageSnippet} />}
+                {index === 2 && (
+                  <>
+                    <CodeSnippet code={usageSnippet} />
+                    <LiveTogglePreview />
+                  </>
+                )}
               </div>
             </div>
           );

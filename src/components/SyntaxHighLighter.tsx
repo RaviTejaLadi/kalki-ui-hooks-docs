@@ -80,10 +80,8 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
       await navigator.clipboard.writeText(code.trim());
       setIsCopied(true);
       toast.success('Copied to clipboard');
-      const timer = setTimeout(() => setIsCopied(false), 2000);
-      return () => clearTimeout(timer);
-    } catch (err) {
-      console.error('Failed to copy code:', err);
+      window.setTimeout(() => setIsCopied(false), 2000);
+    } catch {
       toast.error('Could not copy code');
       setIsCopied(false);
     }
