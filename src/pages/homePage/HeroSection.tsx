@@ -1,6 +1,5 @@
-import { Badge, Button } from 'kalki-ui';
+import { Badge, Box, Heading, LinkButton, LinkIcon, LinkText, Paragraph, Stack } from 'kalki-ui';
 import { ArrowRight, BookOpen } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { FloatingShapes } from './FloatingShapes';
 import { ReactLogo, TailwindLogo, TypeScriptLogo } from './Logos';
 import { TextReveal } from './animations/TextReveal';
@@ -11,14 +10,14 @@ export const HeroSection = () => {
   return (
     <section className="relative w-full overflow-hidden border-b border-border/60">
       <FloatingShapes />
-      <div className="relative mx-auto grid max-w-screen-xl place-items-center gap-8 px-6 py-24 md:py-32 lg:px-8">
-        <div className="space-y-8 text-center">
+      <Box className="relative mx-auto grid max-w-screen-xl place-items-center gap-8 px-6 py-24 md:py-32 lg:px-8">
+        <Box className="space-y-8 text-center">
           <TextReveal delay={100}>
-            <div className="flex items-center justify-center gap-5 opacity-80">
+            <Stack direction="row" alignItems="center" justifyContent="center" spacing={20} className="opacity-80">
               <ReactLogo />
               <TypeScriptLogo />
               <TailwindLogo />
-            </div>
+            </Stack>
           </TextReveal>
 
           <TextReveal delay={200}>
@@ -33,35 +32,46 @@ export const HeroSection = () => {
           </TextReveal>
 
           <TextReveal delay={350}>
-            <div className="mx-auto max-w-3xl space-y-4 text-center">
+            <Box className="mx-auto max-w-3xl space-y-4 text-center">
               <GradientText delay={400}>
-                <h1 className="text-4xl font-extrabold tracking-tight text-foreground md:text-6xl">Kalki UI Hooks</h1>
+                <Heading as="h1" className="text-4xl font-extrabold tracking-tight text-foreground md:text-6xl">
+                  Kalki UI Hooks
+                </Heading>
               </GradientText>
-              <p className="mx-auto max-w-xl text-balance text-base font-medium text-muted-foreground md:text-lg">
+              <Paragraph
+                size="lg"
+                className="mx-auto max-w-xl text-balance text-base font-medium text-muted-foreground md:text-lg"
+              >
                 A TypeScript-first collection of custom React hooks — tested, documented, and ready to drop into your
                 product.
-              </p>
-            </div>
+              </Paragraph>
+            </Box>
           </TextReveal>
 
           <TextReveal delay={550}>
-            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/hooks">
-                <Button size="sm" className="group/arrow min-w-[10rem] font-semibold">
-                  Explore hooks
+            <Stack
+              direction="column"
+              alignItems="center"
+              justifyContent="center"
+              spacing={12}
+              className="sm:flex-row"
+            >
+              <LinkButton to="/hooks" size="sm" className="group/arrow min-w-[10rem] font-semibold">
+                <LinkText>Explore hooks</LinkText>
+                <LinkIcon>
                   <ArrowRight className="ml-2 size-4 transition-transform group-hover/arrow:translate-x-0.5" />
-                </Button>
-              </Link>
-              <a href="#quick-start">
-                <Button size="sm" variant="outline" className="min-w-[10rem] font-semibold">
+                </LinkIcon>
+              </LinkButton>
+              <LinkButton to="#quick-start" size="sm" variant="outline" className="min-w-[10rem] font-semibold">
+                <LinkIcon>
                   <BookOpen className="mr-2 size-4" />
-                  Get started
-                </Button>
-              </a>
-            </div>
+                </LinkIcon>
+                <LinkText>Get started</LinkText>
+              </LinkButton>
+            </Stack>
           </TextReveal>
-        </div>
-      </div>
+        </Box>
+      </Box>
     </section>
   );
 };

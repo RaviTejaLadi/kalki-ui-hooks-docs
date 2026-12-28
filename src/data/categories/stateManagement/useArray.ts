@@ -30,7 +30,7 @@ function TodoList() {
   );
 }`,
   usage:
-    'Every mutator copies the array before changing it, so React always sees a new reference. push/unshift add items; pop/shift remove from the ends (and return the removed item from the updater — treat the return value as best-effort because of async setState). remove(index), insert(index, item), and update(index, item) work by index. filter(predicate) and replace(oldItem, newItem) rewrite the list. set(newArray) replaces everything; reset() restores the initial snapshot; clear() empties the list.',
+    'Every mutator copies the array before changing it, so React always sees a new reference. push/unshift add items; pop/shift remove from the ends and synchronously return the removed item (via an internal ref, so return values stay reliable under batched updates). remove(index), insert(index, item), and update(index, item) work by index. filter(predicate) and replace(oldItem, newItem) rewrite the list. set(newArray) replaces everything; reset() restores the initial snapshot; clear() empties the list.',
   examples: [
     {
       title: 'Todo list',

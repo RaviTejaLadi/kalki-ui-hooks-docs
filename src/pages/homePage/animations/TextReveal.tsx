@@ -1,4 +1,5 @@
 import React from 'react';
+import { Box } from 'kalki-ui';
 
 interface TextRevealProps {
   children: React.ReactNode;
@@ -7,7 +8,7 @@ interface TextRevealProps {
 
 export function TextReveal({ children, delay = 0 }: TextRevealProps) {
   return (
-    <div
+    <Box
       className="animate-reveal overflow-hidden"
       style={{
         animationDelay: `${delay}ms`,
@@ -16,6 +17,6 @@ export function TextReveal({ children, delay = 0 }: TextRevealProps) {
       }}
     >
       {children}
-    </div>
+    </Box>
   );
 }

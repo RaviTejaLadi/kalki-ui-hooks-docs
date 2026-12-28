@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from 'kalki-ui';
+import { Button, Text, UnOrderedList, UnOrderedListItem } from 'kalki-ui';
 import {
   useArray,
   useCounter,
@@ -85,19 +85,19 @@ export function UseArrayDemo() {
           Clear
         </Button>
       </DemoRow>
-      <ul className="space-y-2">
+      <UnOrderedList type="none" className="space-y-2 pl-0">
         {array.map((item, index) => (
-          <li
+          <UnOrderedListItem
             key={`${item}-${index}`}
-            className="flex items-center justify-between gap-3 rounded-md border border-border/70 bg-background px-3 py-2 text-sm"
+            className="flex items-center justify-between gap-3 rounded-md border border-border/70 bg-background px-3 py-2 text-sm text-foreground"
           >
-            <span>{item}</span>
+            <Text size="sm">{item}</Text>
             <Button size="sm" variant="ghost" onClick={() => remove(index)}>
               Remove
             </Button>
-          </li>
+          </UnOrderedListItem>
         ))}
-      </ul>
+      </UnOrderedList>
     </DemoStack>
   );
 }

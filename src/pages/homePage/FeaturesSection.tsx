@@ -1,7 +1,16 @@
-import { Card, CardContent, CardHeader, CardTitle } from 'kalki-ui';
+import {
+  Badge,
+  Box,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  SectionHeader,
+  SectionHeaderSubTitle,
+  SectionHeaderTitle,
+} from 'kalki-ui';
 import { Code2, Layers, ShieldCheck, Sparkles, Type, Zap } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import SectionHeader from '@/components/ui/SectionHeader';
 
 interface FeaturesProps {
   id: string;
@@ -54,19 +63,35 @@ const featureList: FeaturesProps[] = [
 export const FeaturesSection = () => {
   return (
     <section id="features" className="section-muted">
-      <div className="container relative py-16 sm:py-20">
+      <Box className="container relative py-16 sm:py-20">
         <SectionHeader
-          eyebrow="Why Kalki UI Hooks"
-          title="Built for serious product teams"
-          description="Everything you need to assemble modern React behavior with consistency and speed."
-        />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          variant="transparent"
+          size="lg"
+          align="left"
+          className="mb-10 max-w-2xl px-0 py-0 sm:mb-12 sm:px-0 sm:py-0"
+        >
+          <Badge variant="primary" size="sm" pill className="mb-1 text-[11px] uppercase tracking-[0.16em]">
+            Why Kalki UI Hooks
+          </Badge>
+          <SectionHeaderTitle className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Built for serious product teams
+          </SectionHeaderTitle>
+          <SectionHeaderSubTitle className="max-w-xl text-base sm:text-[1.05rem]">
+            Everything you need to assemble modern React behavior with consistency and speed.
+          </SectionHeaderSubTitle>
+        </SectionHeader>
+        <Box className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featureList.map(({ id, title, description, icon: Icon }) => (
             <Card key={id} className="h-full border-border/80 bg-card shadow-none transition-shadow hover:shadow-sm">
               <CardHeader className="space-y-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-muted/60 text-foreground">
+                <Box
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
+                  className="h-9 w-9 rounded-md border border-border bg-muted/60 text-foreground"
+                >
                   <Icon className="size-4" strokeWidth={1.75} />
-                </div>
+                </Box>
                 <CardTitle className="text-left text-base font-semibold tracking-tight text-foreground">
                   {title}
                 </CardTitle>
@@ -76,8 +101,8 @@ export const FeaturesSection = () => {
               </CardContent>
             </Card>
           ))}
-        </div>
-      </div>
+        </Box>
+      </Box>
     </section>
   );
 };

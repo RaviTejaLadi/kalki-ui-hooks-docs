@@ -35,15 +35,32 @@ function Dropdown() {
       {
         title: 'Close a menu',
         description: 'Set open to false when the user clicks elsewhere.',
-        code: `const ref = useRef<HTMLDivElement>(null);
-useClickOutside(ref, () => setOpen(false));`,
+        code: `function PopoverMenu() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+
+  useClickOutside(ref, () => setOpen(false));
+
+  return (
+    <div ref={ref}>
+      <button onClick={() => setOpen((v) => !v)}>Actions</button>
+      {open && <div role="menu">Edit / Duplicate / Delete</div>}
+    </div>
+  );
+}`,
       },
       {
         title: 'Ignore when already closed',
         description: 'The handler can no-op based on current state.',
-        code: `useClickOutside(ref, () => {
-  if (open) setOpen(false);
-});`,
+        code: `function GuardedDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useClickOutside(ref, () => {
+    if (open) onClose();
+  });
+
+  return open ? <aside ref={ref}>Drawer content</aside> : null;
+}`,
       },
     ],
     api: {
@@ -83,7 +100,7 @@ function KeyLogger() {
   return null;
 }`,
     usage:
-      'By default the target is window. Pass a ref, HTMLElement, Document, Window, or MediaQueryList as the third argument. The handler is stored in a ref so the listener is not re-bound every render. The fourth argument is the same options object or capture boolean that addEventListener accepts. The listener is removed on unmount or when eventName / element / options change.',
+      'By default the target is window. Pass a ref, HTMLElement, Document, Window, or MediaQueryList as the third argument. The handler is stored in a ref so the listener is not re-bound every render. The fourth argument accepts addEventListener options or a capture boolean; inline options objects do not re-attach the listener unnecessarily. The listener is removed on unmount or when eventName / element / option flags change.',
     examples: [
       {
         title: 'Listen on window',
@@ -152,17 +169,23 @@ function ShortcutHint() {
   );
 }`,
     usage:
-      'Pass a single key string or an array. The hook listens to window keydown and keyup and returns whether any listed key is currently pressed. Use KeyboardEvent.key values such as "Enter", "Escape", "ArrowDown", or "a". If you pass an array inline, prefer a stable reference (module-level constant) so the effect does not resubscribe every render.',
+      'Pass a single key string or an array. The hook listens to window keydown, keyup, and blur, tracking held matching keys in a Set so releasing one key in a list does not drop another still being held, and tab switches never leave a key stuck pressed. Use KeyboardEvent.key values such as "Enter", "Escape", "ArrowDown", or "a". Inline arrays are safely stabilized.',
     examples: [
       {
         title: 'Single key',
-        description: 'Detect when Enter is held.',
-        code: `const isEnter = useKeyPress('Enter');`,
+        description: 'Detect when Enter is held down.',
+        code: `function EnterIndicator() {
+  const isEnter = useKeyPress('Enter');
+  return <span>{isEnter ? 'Enter pressed' : 'Press Enter'}</span>;
+}`,
       },
       {
         title: 'Several keys',
-        description: 'Treat either modifier-style key as pressed.',
-        code: `const shiftLike = useKeyPress(['Shift', 'CapsLock']);`,
+        description: 'Track multiple keys simultaneously without losing state.',
+        code: `function ModifierStatus() {
+  const active = useKeyPress(['Shift', 'Control', 'Meta']);
+  return <span>Modifier active: {active ? 'Yes' : 'No'}</span>;
+}`,
       },
     ],
     api: {
@@ -282,7 +305,7 @@ function DeleteButton() {
   return <button {...longPress}>Hold to delete</button>;
 }`,
     usage:
-      'Spread the returned handlers onto a button or other element. After delay milliseconds (default 400) of mousedown or touchstart, callback fires. Releasing early or leaving the element with the mouse cancels. onStart runs when the press begins, onFinish after a successful long press, and onCancel if the press is released early. The latest callbacks are always used.',
+      'Spread the returned handlers onto a button or other element. After delay milliseconds (default 400) of mousedown or touchstart, callback fires. Releasing early or leaving the element with the mouse cancels, and unmounting clears any pending timer. onStart runs when the press begins, onFinish after a successful long press, and onCancel if released early. The latest callbacks are always used.',
     examples: [
       {
         title: 'Hold to delete',
@@ -418,7 +441,7 @@ function LazyImage({ src }: { src: string }) {
   return <div ref={ref}>{isIntersecting && <img src={src} alt="" />}</div>;
 }`,
     usage:
-      'Attach the callback ref to the target. options is a standard IntersectionObserverInit: root, rootMargin, and threshold. isIntersecting is true when the element intersects the root. entry exposes the full IntersectionObserverEntry for intersectionRatio and boundingClientRect. Use it for lazy loading, infinite scroll sentinels, and enter animations.',
+      'Attach the callback ref to the target. options is a standard IntersectionObserverInit: root, rootMargin, and threshold. Inline options objects do not recreate the observer every render. isIntersecting is true when the element intersects the root. entry exposes the full IntersectionObserverEntry for intersectionRatio and boundingClientRect. Use it for lazy loading, infinite scroll sentinels, and enter animations.',
     examples: [
       {
         title: 'Lazy load',
@@ -514,7 +537,7 @@ function LiveRegion() {
   return <div ref={ref} />;
 }`,
     usage:
-      'The callback receives MutationRecord[] and the observer instance, same as MutationObserver. Default options observe childList, subtree, and attributes. Pass a custom MutationObserverInit to watch characterData or a shallow child list only. The latest callback is always used. Prefer this for integrating with non-React DOM updates, not as a substitute for React state.',
+      'The callback receives MutationRecord[] and the observer instance, same as MutationObserver. Default options observe childList, subtree, and attributes, and inline options objects do not recreate the observer every render. Pass a custom MutationObserverInit to watch characterData or a shallow child list only. The latest callback is always used. Prefer this for integrating with non-React DOM updates, not as a substitute for React state.',
     examples: [
       {
         title: 'Watch children',

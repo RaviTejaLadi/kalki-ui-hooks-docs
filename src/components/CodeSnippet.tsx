@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Check, Clipboard } from 'lucide-react';
-import { Button } from 'kalki-ui';
+import { Button, ButtonIcon, Div } from 'kalki-ui';
 import { toast } from 'kalki-ui-toast';
 import { cn } from '@/lib/utils';
 
@@ -25,9 +25,10 @@ const CodeSnippet = ({ code, className }: CodeSnippetProps) => {
   }, [snippet]);
 
   return (
-    <div
+    <Div
+      borderStyle="solid"
       className={cn(
-        'group relative overflow-hidden rounded-xl border border-border/70 bg-[hsl(var(--code-surface))]',
+        'group relative overflow-hidden rounded-xl border-border/70 bg-[hsl(var(--code-surface))]',
         className
       )}
     >
@@ -39,16 +40,18 @@ const CodeSnippet = ({ code, className }: CodeSnippetProps) => {
         title={isCopied ? 'Copied!' : 'Copy code'}
         aria-label={isCopied ? 'Copied!' : 'Copy code'}
       >
-        {isCopied ? (
-          <Check className="size-3 text-[var(--icon-color)]" />
-        ) : (
-          <Clipboard className="size-3 text-[var(--icon-color)]" />
-        )}
+        <ButtonIcon>
+          {isCopied ? (
+            <Check className="size-3 text-[var(--icon-color)]" />
+          ) : (
+            <Clipboard className="size-3 text-[var(--icon-color)]" />
+          )}
+        </ButtonIcon>
       </Button>
       <pre className="overflow-x-auto p-4 pr-14 font-mono text-[13px] leading-6 text-foreground">
         <code className="whitespace-pre">{snippet}</code>
       </pre>
-    </div>
+    </Div>
   );
 };
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Moon, Sun } from 'lucide-react';
-import { Button } from 'kalki-ui';
+import { Button, ButtonIcon } from 'kalki-ui';
 import { useTheme } from '@/components/context/ThemeContext';
 
 export const ThemeToggle: React.FC = () => {
@@ -16,7 +16,9 @@ export const ThemeToggle: React.FC = () => {
       aria-pressed={isDark}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      {isDark ? <Sun className="h-5 w-5 text-foreground" /> : <Moon className="h-5 w-5 text-foreground" />}
+      <ButtonIcon>
+        {isDark ? <Sun className="h-5 w-5 text-foreground" /> : <Moon className="h-5 w-5 text-foreground" />}
+      </ButtonIcon>
     </Button>
   );
 };

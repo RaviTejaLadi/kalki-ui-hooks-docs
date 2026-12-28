@@ -1,9 +1,18 @@
-import { Button, Tab, Tabs } from 'kalki-ui';
+import {
+  Badge,
+  Button,
+  SectionHeader,
+  SectionHeaderSubTitle,
+  SectionHeaderTitle,
+  Stack,
+  Stepper,
+  Tab,
+  Tabs,
+  Text,
+} from 'kalki-ui';
 import { useToggle } from 'kalki-ui-hooks';
-import SectionHeader from '@/components/ui/SectionHeader';
 import CodeSnippet from '@/components/CodeSnippet';
 import { PACKAGE_NAME } from '@/lib/site';
-import { cn } from '@/lib/utils';
 
 const installTabs = [
   { label: 'npm', value: 'npm', code: `npm install ${PACKAGE_NAME}` },
@@ -25,34 +34,18 @@ function Example() {
   );
 }`;
 
-const steps = [
-  {
-    n: '1',
-    title: 'Install the package',
-    description: 'Add kalki-ui-hooks to any React 17+ project with your package manager.',
-  },
-  {
-    n: '2',
-    title: 'Import a hook',
-    description: 'Named exports, fully typed — no extra setup or provider required.',
-  },
-  {
-    n: '3',
-    title: 'Use it in a component',
-    description: 'Call it like any other React hook and start building.',
-  },
-];
-
 const LiveTogglePreview = () => {
   const { value, toggle } = useToggle(false);
 
   return (
-    <div className="mt-4 flex items-center gap-3">
+    <Stack direction="row" alignItems="center" spacing={12} className="mt-4">
       <Button size="sm" variant="outline" onClick={toggle}>
         {value ? 'On' : 'Off'}
       </Button>
-      <p className="text-xs text-muted-foreground">Try it — powered by useToggle</p>
-    </div>
+      <Text variant="secondary" size="xs">
+        Try it — powered by useToggle
+      </Text>
+    </Stack>
   );
 };
 
@@ -60,50 +53,51 @@ const InstallationSection = () => {
   return (
     <section id="quick-start" className="container scroll-mt-14 py-20 sm:py-24">
       <SectionHeader
-        eyebrow="Quick start"
-        title="Three steps to your first hook"
-        description="Install the package, import a hook, and call it from any component."
-      />
+        variant="transparent"
+        size="lg"
+        align="left"
+        className="mb-10 max-w-2xl px-0 py-0 sm:mb-12 sm:px-0 sm:py-0"
+      >
+        <Badge variant="primary" size="sm" pill className="mb-1 text-[11px] uppercase tracking-[0.16em]">
+          Quick start
+        </Badge>
+        <SectionHeaderTitle className="text-3xl font-bold tracking-tight sm:text-4xl">
+          Three steps to your first hook
+        </SectionHeaderTitle>
+        <SectionHeaderSubTitle className="max-w-xl text-base sm:text-[1.05rem]">
+          Install the package, import a hook, and call it from any component.
+        </SectionHeaderSubTitle>
+      </SectionHeader>
 
-      <div className="mx-auto max-w-3xl">
-        {steps.map((step, index) => {
-          const isLast = index === steps.length - 1;
-          return (
-            <div key={step.n} className="relative flex items-start gap-5 sm:gap-8">
-              <div className="flex w-8 shrink-0 flex-col items-center self-stretch">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-sm font-bold text-foreground">
-                  {step.n}
-                </div>
-                <div className={cn('mt-2 w-px flex-1 bg-border', isLast && 'hidden')} aria-hidden />
-              </div>
+      <Stepper className="mx-auto max-w-3xl border-0 bg-transparent p-0 shadow-none sm:p-0">
+        <Stepper.Step step="1" title="Install the package" status="current">
+          <Stepper.Description className="mb-3">
+            Add kalki-ui-hooks to any React 17+ project with your package manager.
+          </Stepper.Description>
+          <Tabs size="sm" aria-label="Package manager">
+            {installTabs.map((tab) => (
+              <Tab key={tab.value} label={tab.label} value={tab.value} className="p-0 sm:p-0">
+                <CodeSnippet code={tab.code} className="rounded-none border-0" />
+              </Tab>
+            ))}
+          </Tabs>
+        </Stepper.Step>
 
-              <div className={cn('min-w-0 flex-1', isLast ? 'pb-0' : 'pb-10 sm:pb-12')}>
-                <h3 className="text-base font-semibold tracking-tight text-foreground">{step.title}</h3>
-                <p className="mb-4 mt-1 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+        <Stepper.Step step="2" title="Import a hook" status="upcoming">
+          <Stepper.Description className="mb-3">
+            Named exports, fully typed — no extra setup or provider required.
+          </Stepper.Description>
+          <CodeSnippet code={importSnippet} />
+        </Stepper.Step>
 
-                {index === 0 && (
-                  <Tabs variant="secondary" size="sm">
-                    {installTabs.map((tab) => (
-                      <Tab key={tab.value} label={tab.label} value={tab.value}>
-                        <CodeSnippet code={tab.code} />
-                      </Tab>
-                    ))}
-                  </Tabs>
-                )}
-
-                {index === 1 && <CodeSnippet code={importSnippet} />}
-
-                {index === 2 && (
-                  <>
-                    <CodeSnippet code={usageSnippet} />
-                    <LiveTogglePreview />
-                  </>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+        <Stepper.Step step="3" title="Use it in a component" status="upcoming">
+          <Stepper.Description className="mb-3">
+            Call it like any other React hook and start building.
+          </Stepper.Description>
+          <CodeSnippet code={usageSnippet} />
+          <LiveTogglePreview />
+        </Stepper.Step>
+      </Stepper>
     </section>
   );
 };

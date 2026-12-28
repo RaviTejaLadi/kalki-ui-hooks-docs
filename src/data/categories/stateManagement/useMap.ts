@@ -26,7 +26,7 @@ function UserSettings() {
   );
 }`,
   usage:
-    'Initialize with an array of [key, value] tuples or an existing Map. Mutators copy the Map before changing it so identity changes and subscribers re-render. delete is a reserved word in JS — rename it when you destructure (`delete: remove`). keys(), values(), and entries() return iterators from the current Map. setMultiple merges many entries in one update. reset() restores the initial entries; clear() empties the Map.',
+    'Initialize with an array of [key, value] tuples or an existing Map. Mutators copy the Map before changing it so identity changes and subscribers re-render. delete is a reserved word in JS — rename it when you destructure (`delete: remove`); it reliably returns whether the key existed. keys(), values(), and entries() return iterators from the current Map. setMultiple merges many entries in one update. reset() restores the initial entries; clear() empties the Map.',
   examples: [
     {
       title: 'Settings map',

@@ -27,7 +27,7 @@ function FadeIn() {
   );
 }`,
     usage:
-      'useAnimation exposes progress from 0 to 1 after the optional easing function. duration defaults to 1000ms and easing defaults to linear. autoplay starts the animation on mount. play() resumes from the current progress (or restarts if it already finished). pause() freezes progress. stop() and reset() both return to 0 and stop playing. Pair progress with CSS transforms, opacity, or SVG stroke dashoffset.',
+      'useAnimation exposes progress from 0 to 1 after the optional easing function. duration defaults to 1000ms (values <= 0 jump immediately to easing(1)) and easing defaults to linear. autoplay starts the animation on mount. Elapsed time is tracked linearly so pause() and play() resume accurately even with non-linear easing functions. stop() and reset() both return to 0 and stop playing. Pair progress with CSS transforms, opacity, or SVG stroke dashoffset.',
     examples: [
       {
         title: 'Fade in on mount',
@@ -40,14 +40,38 @@ function FadeIn() {
         title: 'Custom easing',
         description: 'Ease the progress curve instead of using a linear mapping.',
         code: `const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-const { progress, play } = useAnimation({ duration: 800, easing: easeOut });`,
+
+function SlideCard() {
+  const { progress, play } = useAnimation({ duration: 600, easing: easeOut });
+
+  return (
+    <>
+      <button onClick={play}>Animate</button>
+      <div style={{ transform: \`translateX(\${(1 - progress) * 40}px)\`, opacity: progress }}>
+        Sliding card
+      </div>
+    </>
+  );
+}`,
       },
       {
         title: 'Playback controls',
         description: 'Build a simple player with play, pause, and reset.',
-        code: `const { progress, isPlaying, play, pause, reset } = useAnimation({
-  duration: 2000,
-});`,
+        code: `function ProgressPlayer() {
+  const { progress, isPlaying, play, pause, reset } = useAnimation({
+    duration: 2000,
+  });
+
+  return (
+    <div>
+      <progress value={progress} max={1} />
+      <button onClick={isPlaying ? pause : play}>
+        {isPlaying ? 'Pause' : 'Play'}
+      </button>
+      <button onClick={reset}>Reset</button>
+    </div>
+  );
+}`,
       },
     ],
     api: {
@@ -113,7 +137,7 @@ function AnimatedCounter() {
   );
 }`,
     usage:
-      'useSpring returns the current animated value as it springs toward target. Defaults are stiffness 170, damping 26, mass 1, and precision 0.01. When remaining displacement and velocity fall below precision, the value snaps to the target. Use it for counters, widths, positions, or any numeric UI property that should feel physical rather than linear.',
+      'useSpring returns the current animated value as it springs toward target using frame-rate-independent delta timing (clamped for background tabs). Defaults are stiffness 170, damping 26, mass 1, and precision 0.01. When remaining displacement and velocity fall below precision, the value snaps to the target. Use it for counters, widths, positions, or any numeric UI property that should feel physical rather than linear.',
     examples: [
       {
         title: 'Spring a counter',
@@ -124,17 +148,24 @@ return <p>{Math.round(animated)}</p>;`,
       {
         title: 'Softer motion',
         description: 'Lower stiffness and raise damping for a slower settle.',
-        code: `const x = useSpring(open ? 1 : 0, {
-  stiffness: 120,
-  damping: 20,
-  mass: 1,
-});`,
+        code: `function SmoothBadge({ open }: { open: boolean }) {
+  const scale = useSpring(open ? 1 : 0.85, {
+    stiffness: 120,
+    damping: 20,
+    mass: 1,
+  });
+
+  return <div style={{ transform: \`scale(\${scale})\` }}>Badge</div>;
+}`,
       },
       {
         title: 'Animate layout values',
         description: 'Drive width or translate from a numeric target.',
-        code: `const width = useSpring(expanded ? 320 : 64);
-<div style={{ width }} />`,
+        code: `function ExpandablePanel({ expanded }: { expanded: boolean }) {
+  const width = useSpring(expanded ? 320 : 64);
+
+  return <aside style={{ width }}>{expanded ? 'Expanded' : 'Rail'}</aside>;
+}`,
       },
     ],
     api: {

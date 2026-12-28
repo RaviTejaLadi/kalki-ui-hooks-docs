@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Button } from 'kalki-ui';
+import { Box, Button, Text } from 'kalki-ui';
 import {
   useClickOutside,
   useDrag,
@@ -106,13 +106,9 @@ export function UseLongPressDemo() {
   return (
     <DemoStack>
       <DemoValue label="status" value={status} />
-      <button
-        type="button"
-        className="inline-flex h-8 items-center rounded-md border border-border bg-background px-3 text-sm font-medium hover:bg-muted"
-        {...handlers}
-      >
+      <Button type="button" variant="outline" size="sm" {...handlers}>
         Hold for 600ms
-      </button>
+      </Button>
     </DemoStack>
   );
 }
@@ -145,13 +141,17 @@ export function UseIntersectionObserverDemo() {
   return (
     <DemoStack>
       <DemoValue label="isIntersecting" value={isIntersecting ? 'true' : 'false'} />
-      <div className="h-32 overflow-auto rounded-md border border-border bg-background p-3 text-sm">
-        <p className="mb-24 text-muted-foreground">Scroll down</p>
-        <div ref={bindRef(ref)} className="rounded-md bg-primary/10 px-3 py-6 text-center">
+      <Box className="h-32 overflow-auto rounded-md border border-border bg-background p-3 text-sm">
+        <Text variant="secondary" size="sm" className="mb-24">
+          Scroll down
+        </Text>
+        <Box ref={bindRef(ref)} className="rounded-md bg-primary/10 px-3 py-6 text-center">
           Sentinel
-        </div>
-        <p className="mt-24 text-muted-foreground">End</p>
-      </div>
+        </Box>
+        <Text variant="secondary" size="sm" className="mt-24">
+          End
+        </Text>
+      </Box>
     </DemoStack>
   );
 }

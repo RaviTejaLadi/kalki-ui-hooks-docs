@@ -19,12 +19,22 @@ function ThemePicker() {
   );
 }`,
   usage:
-    'The API matches useState: const [value, setValue] = useLocalStorage(key, initialValue). On the first client render the hook reads JSON from localStorage; if the key is missing or parsing fails it uses initialValue. Every later change is stringified back to localStorage. The setter accepts a value or (prev) => next, same as useState. SSR returns initialValue because window is missing. Quota and private-mode errors are caught and logged rather than thrown. Data persists across tabs and sessions until the user clears site data — it does not sync live across tabs.',
+    'The API matches useState: const [value, setValue] = useLocalStorage(key, initialValue). On the first client render (and whenever key changes dynamically) the hook reads JSON from localStorage instead of overwriting the new key with the old value; if missing or invalid it uses initialValue. Every later change is stringified back to localStorage. The setter accepts a value or (prev) => next, same as useState. SSR returns initialValue because window is missing. Quota and private-mode errors are caught and logged rather than thrown. Data persists across tabs and sessions until cleared — it does not sync live across tabs.',
   examples: [
     {
       title: 'Persist a string',
       description: 'Same usage as useState, with a storage key.',
-      code: `const [username, setUsername] = useLocalStorage('username', 'Guest');`,
+      code: `function Greeting() {
+  const [username, setUsername] = useLocalStorage('username', 'Guest');
+
+  return (
+    <input
+      value={username}
+      onChange={(e) => setUsername(e.target.value)}
+      placeholder="Your name"
+    />
+  );
+}`,
     },
     {
       title: 'Typed objects',

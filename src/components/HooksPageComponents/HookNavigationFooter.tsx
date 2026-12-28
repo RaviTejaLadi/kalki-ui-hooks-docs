@@ -1,6 +1,6 @@
 import type { HookData } from '@/types/HookData';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Box, Link, Text } from 'kalki-ui';
 
 interface HookNavigationFooterProps {
   prevHook: HookData | null;
@@ -9,37 +9,45 @@ interface HookNavigationFooterProps {
 
 const HookNavigationFooter = ({ prevHook, nextHook }: HookNavigationFooterProps) => {
   return (
-    <div className="mt-12 grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
+    <Box className="mt-12 grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
       {prevHook ? (
         <Link
           to={`/hooks/${prevHook.path}`}
-          className="group flex items-center gap-3 rounded-xl border border-border/70 bg-card p-4 transition-colors hover:border-primary/30 hover:bg-muted/30"
+          className="group flex items-center gap-3 rounded-xl border border-border/70 bg-card p-4 text-foreground transition-colors hover:border-primary/30 hover:bg-muted/30 hover:no-underline"
         >
           <ArrowLeft className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-x-0.5" />
-          <div>
-            <p className="text-xs text-muted-foreground">Previous</p>
-            <p className="font-medium text-foreground">{prevHook.name}</p>
-          </div>
+          <Box>
+            <Text variant="secondary" size="xs">
+              Previous
+            </Text>
+            <Text size="sm" strong className="text-foreground">
+              {prevHook.name}
+            </Text>
+          </Box>
         </Link>
       ) : (
-        <div />
+        <Box />
       )}
 
       {nextHook ? (
         <Link
           to={`/hooks/${nextHook.path}`}
-          className="group flex items-center justify-end gap-3 rounded-xl border border-border/70 bg-card p-4 text-right transition-colors hover:border-primary/30 hover:bg-muted/30"
+          className="group flex items-center justify-end gap-3 rounded-xl border border-border/70 bg-card p-4 text-right text-foreground transition-colors hover:border-primary/30 hover:bg-muted/30 hover:no-underline"
         >
-          <div>
-            <p className="text-xs text-muted-foreground">Next</p>
-            <p className="font-medium text-foreground">{nextHook.name}</p>
-          </div>
+          <Box>
+            <Text variant="secondary" size="xs">
+              Next
+            </Text>
+            <Text size="sm" strong className="text-foreground">
+              {nextHook.name}
+            </Text>
+          </Box>
           <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
         </Link>
       ) : (
-        <div />
+        <Box />
       )}
-    </div>
+    </Box>
   );
 };
 

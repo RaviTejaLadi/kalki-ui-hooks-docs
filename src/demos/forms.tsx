@@ -1,4 +1,4 @@
-import { Button } from 'kalki-ui';
+import { Button, Text } from 'kalki-ui';
 import { useClipboard, useForm, useFormValidation, useInput } from 'kalki-ui-hooks';
 import { DemoHint, DemoRow, DemoStack, DemoValue, demoInputClassName } from './ui';
 
@@ -62,7 +62,11 @@ export function UseFormValidationDemo() {
         onChange={handleChange}
         placeholder="email@example.com"
       />
-      {errors.email ? <p className="text-sm text-red-500">{errors.email}</p> : null}
+      {errors.email ? (
+        <Text variant="danger" size="sm">
+          {errors.email}
+        </Text>
+      ) : null}
       <DemoValue label="isValid" value={isValid ? 'true' : 'false'} />
       <DemoRow>
         <Button size="sm" onClick={() => validateForm()}>

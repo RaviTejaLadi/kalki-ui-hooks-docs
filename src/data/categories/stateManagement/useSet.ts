@@ -26,7 +26,7 @@ function TagSelector() {
   );
 }`,
   usage:
-    'Initialize with an array or a Set. add, delete, and toggle copy the Set before changing it. delete is a reserved word — rename it when destructuring. toArray() is handy for rendering. addMultiple and deleteMultiple apply a batch in one render. isSubsetOf / isSupersetOf compare against another Set. reset() restores the initial values; clear() empties the Set.',
+    'Initialize with an array or a Set. add, delete, and toggle copy the Set before changing it. delete is a reserved word — rename it when destructuring; it reliably returns whether the value existed. toArray() is handy for rendering. addMultiple and deleteMultiple apply a batch in one render. isSubsetOf / isSupersetOf compare against another Set. reset() restores the initial values; clear() empties the Set.',
   examples: [
     {
       title: 'Toggle tags',

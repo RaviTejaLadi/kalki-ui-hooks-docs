@@ -35,6 +35,34 @@ const save = async () => {
   if (isMounted()) setStatus('saved');
 };`,
       },
+      {
+        title: 'Guard a delayed timeout',
+        description: 'Skip state updates when a component unmounts before a timer fires.',
+        code: `const isMounted = useIsMounted();
+
+const flashSaved = () => {
+  setSaved(true);
+  setTimeout(() => {
+    if (isMounted()) setSaved(false);
+  }, 2000);
+};`,
+      },
+      {
+        title: 'Combine with AbortController',
+        description: 'Cancel network work and double-check mount status before setting state.',
+        code: `const isMounted = useIsMounted();
+
+useEffect(() => {
+  const controller = new AbortController();
+  fetch('/api/stats', { signal: controller.signal })
+    .then((res) => res.json())
+    .then((json) => {
+      if (isMounted()) setStats(json);
+    })
+    .catch(() => {});
+  return () => controller.abort();
+}, [isMounted]);`,
+      },
     ],
     api: {
       parameters: [],
@@ -71,7 +99,7 @@ function UserPanel({ userId }: { userId: string }) {
   return <p>{user ?? 'Pick a user'}</p>;
 }`,
     usage:
-      'useUpdateEffect has the same signature as useEffect but ignores the mount render. Use it when the first run would duplicate work already done by initial state, a parent fetch, or a mount-only effect. Return a cleanup function the same way you would from useEffect. The effect still re-runs whenever deps change after mount.',
+      'useUpdateEffect has the same signature as useEffect but ignores the mount render (including React StrictMode double-mount). Use it when the first run would duplicate work already done by initial state, a parent fetch, or a mount-only effect. Return a cleanup function the same way you would from useEffect. The effect still re-runs whenever deps change after mount.',
     examples: [
       {
         title: 'React to later changes only',
@@ -128,7 +156,7 @@ function Dashboard() {
   return <p>{ready ? 'Ready' : 'Starting…'}</p>;
 }`,
     usage:
-      'useMount runs fn after the first paint. Wrap fn in useCallback if you construct it inline and do not want it to re-run when the function identity changes — the hook lists fn as a dependency. Prefer this over useEffect(() => { ... }, []) when the intent is simply "run on mount".',
+      'useMount runs fn once after mount without requiring you to wrap inline callbacks in useCallback (it keeps the callback in a ref internally). Prefer this over useEffect(() => { ... }, []) when the intent is simply "run on mount".',
     examples: [
       {
         title: 'Initialize once',
@@ -138,10 +166,13 @@ function Dashboard() {
 });`,
       },
       {
-        title: 'Stable callback',
-        description: 'Memoize the function if it closes over changing values you do not want to retrigger.',
-        code: `const onMount = useCallback(() => loadInitial(id), [id]);
-useMount(onMount);`,
+        title: 'Focus an input on mount',
+        description: 'Inline callbacks do not re-run on subsequent renders.',
+        code: `const inputRef = useRef<HTMLInputElement>(null);
+
+useMount(() => {
+  inputRef.current?.focus();
+});`,
       },
     ],
     api: {
@@ -229,7 +260,7 @@ function Chart({ filters }: { filters: { from: string; to: string } }) {
   return <p>{rows.length} points</p>;
 }`,
     usage:
-      'Pass objects or arrays as dependencies without wrapping them in useMemo first. The hook deep-compares the previous and next dependency lists and treats equal contents as unchanged. Nested objects and arrays are compared by value. Prefer the built-in useEffect with primitive deps when you can — deep compare is for cases where parents pass fresh object literals every render.',
+      'Pass objects or arrays as dependencies without wrapping them in useMemo first. The hook deep-compares the previous and next dependency lists — handling nested objects, arrays, Date, RegExp, Map, Set, NaN (via Object.is), and circular references safely — and treats equal contents as unchanged. Prefer built-in useEffect with primitive deps when possible.',
     examples: [
       {
         title: 'Object query params',

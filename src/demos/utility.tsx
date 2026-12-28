@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Button } from 'kalki-ui';
+import { Button, Text } from 'kalki-ui';
 import {
   useDeepCompareEffect,
   useIsFirstRender,
@@ -64,7 +64,11 @@ export function UseMountDemo() {
 
 function UnmountChild({ onUnmount }: { onUnmount: () => void }) {
   useUnmount(onUnmount);
-  return <p className="rounded-md border border-border/70 bg-background px-3 py-2 text-sm">Child is mounted</p>;
+  return (
+    <Text size="sm" className="rounded-md border border-border/70 bg-background px-3 py-2">
+      Child is mounted
+    </Text>
+  );
 }
 
 export function UseUnmountDemo() {

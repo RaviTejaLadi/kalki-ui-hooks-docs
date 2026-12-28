@@ -6,7 +6,7 @@ import { Check, Clipboard } from 'lucide-react';
 import { javascript } from '@codemirror/lang-javascript';
 import { html } from '@codemirror/lang-html';
 import { css } from '@codemirror/lang-css';
-import { Button } from 'kalki-ui';
+import { Box, Button, ButtonIcon, Div } from 'kalki-ui';
 import { toast } from 'kalki-ui-toast';
 import { useTheme } from '@/components/context/ThemeContext';
 import { cn } from '@/lib/utils';
@@ -90,15 +90,16 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
   }, [code]);
 
   return (
-    <div
+    <Div
+      borderStyle="solid"
       className={cn(
-        'group relative overflow-hidden rounded-xl border border-border/70 bg-[hsl(var(--code-surface))]',
+        'group relative overflow-hidden rounded-xl border-border/70 bg-[hsl(var(--code-surface))]',
         className
       )}
     >
-      <div className="relative">
+      <Box className="relative">
         {showCopyButton && (
-          <div className="absolute right-3 top-3 z-10">
+          <Box className="absolute right-3 top-3 z-10">
             <Button
               onClick={handleCopy}
               variant="outline"
@@ -107,13 +108,15 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
               title={isCopied ? 'Copied!' : 'Copy code'}
               aria-label={isCopied ? 'Copied!' : 'Copy code'}
             >
-              {isCopied ? (
-                <Check className="size-3 text-[var(--icon-color)]" />
-              ) : (
-                <Clipboard className="size-3 text-[var(--icon-color)]" />
-              )}
+              <ButtonIcon>
+                {isCopied ? (
+                  <Check className="size-3 text-[var(--icon-color)]" />
+                ) : (
+                  <Clipboard className="size-3 text-[var(--icon-color)]" />
+                )}
+              </ButtonIcon>
             </Button>
-          </div>
+          </Box>
         )}
 
         <CodeMirror
@@ -129,10 +132,10 @@ export const SyntaxHighlighter: React.FC<SyntaxHighlighterProps> = ({
             highlightActiveLine: false,
             tabSize: 2,
           }}
-          className="p-2 font-mono text-sm font-medium leading-6"
+          className={cn('p-2 font-mono text-sm font-medium leading-6', showCopyButton && 'pt-10 sm:pt-2 sm:pr-12')}
           {...rest}
         />
-      </div>
-    </div>
+      </Box>
+    </Div>
   );
 };

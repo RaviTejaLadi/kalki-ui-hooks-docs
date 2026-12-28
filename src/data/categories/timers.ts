@@ -171,7 +171,7 @@ function ResendCode() {
   );
 }`,
     usage:
-      'useCountdown counts down from countStart to countStop (default 0) on intervalMs (default 1000). It starts paused. start() runs or resumes, pause() freezes the current count, and reset() restores countStart and pauses. When the count reaches countStop, the timer stops on its own.',
+      'useCountdown counts down from countStart to countStop (default 0) on intervalMs (default 1000). It starts paused. start() runs or resumes (and is a no-op if already at countStop), pause() freezes the current count, and reset() restores countStart and pauses. When the count reaches countStop, the timer stops cleanly outside the state updater.',
     examples: [
       {
         title: 'Resend cooldown',

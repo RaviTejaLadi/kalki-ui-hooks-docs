@@ -22,21 +22,32 @@ function MapPin() {
   );
 }`,
     usage:
-      'On mount the hook calls getCurrentPosition and watchPosition. loading stays true until the first success or error. Coordinates, accuracy, altitude, heading, speed, and timestamp come from GeolocationCoordinates. error is a GeolocationPositionError or a plain Error when the API is missing. Pass PositionOptions such as enableHighAccuracy, timeout, and maximumAge. The watch is cleared on unmount. Requires a user permission prompt.',
+      'On mount the hook calls getCurrentPosition and watchPosition. Inline options objects (enableHighAccuracy, timeout, maximumAge) do not restart the watcher on every render. loading stays true until the first success or error. Coordinates, accuracy, altitude, heading, speed, and timestamp come from GeolocationCoordinates. error is a GeolocationPositionError or a plain Error when the API is missing. The watch is cleared on unmount. Requires a user permission prompt.',
     examples: [
       {
         title: 'Show coordinates',
-        description: 'Wait for loading, then render lat/lng.',
-        code: `const { latitude, longitude, loading, error } = useGeolocation();`,
+        description: 'Wait for loading, handle errors, then render latitude and longitude.',
+        code: `function LocationReadout() {
+  const { latitude, longitude, accuracy, loading, error } = useGeolocation();
+
+  if (loading) return <p>Finding your location…</p>;
+  if (error) return <p>Location unavailable: {error.message}</p>;
+
+  return <p>{latitude?.toFixed(4)}, {longitude?.toFixed(4)} (±{Math.round(accuracy ?? 0)}m)</p>;
+}`,
       },
       {
-        title: 'High accuracy',
-        description: 'Forward Geolocation options.',
-        code: `const position = useGeolocation({
-  enableHighAccuracy: true,
-  timeout: 10_000,
-  maximumAge: 60_000,
-});`,
+        title: 'High accuracy with timeout',
+        description: 'Forward Geolocation options for GPS-level precision.',
+        code: `function HighAccuracyPin() {
+  const position = useGeolocation({
+    enableHighAccuracy: true,
+    timeout: 10_000,
+    maximumAge: 60_000,
+  });
+
+  return <pre>{JSON.stringify({ lat: position.latitude, lng: position.longitude }, null, 2)}</pre>;
+}`,
       },
     ],
     api: {
@@ -90,7 +101,7 @@ function BatteryBadge() {
   );
 }`,
     usage:
-      'supported is false when navigator.getBattery is missing (common in Firefox and Safari). loading is true until the battery manager resolves. level is 0–1. chargingTime and dischargingTime are seconds, or may be Infinity. Event listeners keep the values current. Always check supported before showing UI — this API is Chromium-oriented.',
+      'supported is false when navigator.getBattery is missing (common in Firefox and Safari) or rejects. loading is true until the battery manager resolves. level is 0–1. chargingTime and dischargingTime are seconds, or may be Infinity. Event listeners keep values current and unmount cancellation prevents leaks. Always check supported before showing UI — this API is Chromium-oriented.',
     examples: [
       {
         title: 'Percent badge',
@@ -142,14 +153,24 @@ function NotifyGate() {
     examples: [
       {
         title: 'Read notification permission',
-        description: 'Show UI based on granted / denied / prompt.',
-        code: `const { state } = usePermission('notifications');`,
+        description: 'Render clear guidance for granted, denied, prompt, and unsupported states.',
+        code: `function NotificationPermissionBanner() {
+  const { state, loading } = usePermission('notifications');
+
+  if (loading || state === 'granted') return null;
+  if (state === 'unsupported') return <p>Notifications are not supported in this browser.</p>;
+  return <p>{state === 'denied' ? 'Enable notifications in browser settings.' : 'Allow notifications for alerts.'}</p>;
+}`,
       },
       {
         title: 'Geolocation gate',
         description: 'Explain why you need location before calling the API.',
-        code: `const { state } = usePermission('geolocation');
-if (state === 'denied') return <p>Location is blocked</p>;`,
+        code: `function NearbyButton() {
+  const { state, query } = usePermission('geolocation');
+
+  if (state === 'denied') return <p>Location access is blocked.</p>;
+  return <button onClick={() => void query()}>Check location access ({state})</button>;
+}`,
       },
     ],
     api: {
@@ -229,17 +250,25 @@ function Screensaver() {
   return idle ? <p>Are you still there?</p> : null;
 }`,
     usage:
-      'idle becomes true after ms milliseconds (default 60_000) without activity. Any of the default events — mousemove, mousedown, keydown, touchstart, scroll, wheel — reset the timer. Pass a custom events array to listen to a subset. Use it for session warnings, screensavers, or pausing expensive work.',
+      'idle becomes true after ms milliseconds (default 60_000) without activity. Any of the default events — mousemove, mousedown, keydown, touchstart, scroll, wheel — reset the timer. Pass a custom events array to listen to a subset; inline arrays do not reset the timer on re-render. Use it for session warnings, screensavers, or pausing expensive work.',
     examples: [
       {
         title: 'Idle after 10 seconds',
         description: 'Show a prompt when the user steps away.',
-        code: `const idle = useIdle(10_000);`,
+        code: `function SessionWarning() {
+  const idle = useIdle(10_000);
+  if (!idle) return null;
+
+  return <div role="status">Are you still there? Move your mouse to stay active.</div>;
+}`,
       },
       {
         title: 'Custom activity events',
         description: 'Ignore scroll and only count pointer and keyboard.',
-        code: `const idle = useIdle(30_000, ['mousemove', 'keydown', 'touchstart']);`,
+        code: `function FocusedIdleBanner() {
+  const idle = useIdle(30_000, ['mousemove', 'keydown', 'touchstart']);
+  return <p>Status: {idle ? 'Away' : 'Active'}</p>;
+}`,
       },
     ],
     api: {
@@ -286,7 +315,7 @@ function Player() {
   );
 }`,
     usage:
-      'Attach the callback ref to the node you want to present (a player, image, or the page root). enter(), exit(), and toggle() are async. isFullscreen is true only when that element is the fullscreen element. Listens to fullscreenchange and webkitfullscreenchange. Browsers typically require a user gesture to enter fullscreen.',
+      'Attach the callback ref to the node you want to present (a player, image, or the page root). enter(), exit(), and toggle() are async. isFullscreen syncs immediately when the node attaches and is true only when that element is the fullscreen element. toggle() checks the live document fullscreen element. Listens to fullscreenchange and webkitfullscreenchange. Browsers typically require a user gesture to enter fullscreen.',
     examples: [
       {
         title: 'Toggle a player',
@@ -338,7 +367,7 @@ function RemindButton() {
   );
 }`,
     usage:
-      'permission is NotificationPermission or "unsupported". requestPermission() prompts the user and stores the result. notify(title, options?) creates a Notification only when permission is "granted"; otherwise it returns null. Call requestPermission from a click handler — browsers block permission prompts that are not tied to a gesture.',
+      'permission is NotificationPermission or "unsupported". requestPermission() prompts the user and stores the result. notify(title, options?) checks the live Notification.permission value, so calling `await requestPermission(); notify(...)` inside the same click handler works immediately without waiting for a re-render. Returns null if permission is not granted. Call requestPermission from a user gesture.',
     examples: [
       {
         title: 'Request then notify',

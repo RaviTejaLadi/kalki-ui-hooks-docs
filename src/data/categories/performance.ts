@@ -33,8 +33,17 @@ function Search() {
       {
         title: 'Search input',
         description: 'Wait until the user pauses typing before querying.',
-        code: `const [query, setQuery] = useState('');
-const debouncedQuery = useDebounce(query, 300);`,
+        code: `function UserSearch() {
+  const [query, setQuery] = useState('');
+  const debouncedQuery = useDebounce(query, 300);
+
+  useEffect(() => {
+    if (!debouncedQuery.trim()) return;
+    fetch(\`/api/users?q=\${encodeURIComponent(debouncedQuery)}\`);
+  }, [debouncedQuery]);
+
+  return <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search users…" />;
+}`,
       },
       {
         title: 'Delayed validation',

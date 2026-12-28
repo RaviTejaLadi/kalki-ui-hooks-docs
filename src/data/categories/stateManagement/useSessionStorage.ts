@@ -20,7 +20,7 @@ function WizardDraft() {
   );
 }`,
   usage:
-    'Use this instead of useLocalStorage when the data should die with the tab: drafts, wizard progress, one-off filters. The API is identical: JSON serialization, a useState-style setter, SSR-safe reads, and try/catch around storage access. Closing the tab or the browser clears sessionStorage; a refresh in the same tab keeps it.',
+    'Use this instead of useLocalStorage when the data should die with the tab: drafts, wizard progress, one-off filters. Changing key dynamically reads the new key instead of overwriting it. The API is identical: JSON serialization, a useState-style setter, SSR-safe reads, and try/catch around storage access. Closing the tab or the browser clears sessionStorage; a refresh in the same tab keeps it.',
   examples: [
     {
       title: 'Tab-scoped counter',

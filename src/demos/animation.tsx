@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from 'kalki-ui';
+import { Box, Button } from 'kalki-ui';
 import { useAnimation, useSpring } from 'kalki-ui-hooks';
 import { DemoHint, DemoRow, DemoStack, DemoValue } from './ui';
 
@@ -8,9 +8,9 @@ export function UseAnimationDemo() {
 
   return (
     <DemoStack>
-      <div className="h-2 overflow-hidden rounded-full bg-muted">
-        <div className="h-full bg-primary transition-none" style={{ width: `${progress * 100}%` }} />
-      </div>
+      <Box className="h-2 overflow-hidden rounded-full bg-muted">
+        <Box className="h-full bg-primary transition-none" style={{ width: `${progress * 100}%` }} />
+      </Box>
       <DemoValue label="progress" value={progress.toFixed(2)} />
       <DemoRow>
         <Button size="sm" onClick={isPlaying ? pause : play}>
@@ -30,9 +30,9 @@ export function UseSpringDemo() {
 
   return (
     <DemoStack>
-      <div className="h-2 overflow-hidden rounded-full bg-muted">
-        <div className="h-full bg-primary" style={{ width: `${Math.min(Math.max(value, 0), 100)}%` }} />
-      </div>
+      <Box className="h-2 overflow-hidden rounded-full bg-muted">
+        <Box className="h-full bg-primary" style={{ width: `${Math.min(Math.max(value, 0), 100)}%` }} />
+      </Box>
       <DemoValue label="target" value={target} />
       <DemoValue label="spring" value={value.toFixed(1)} />
       <DemoRow>

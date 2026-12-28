@@ -20,7 +20,10 @@ function Sidebar() {
       {
         title: 'Desktop vs mobile layout',
         description: 'Switch navigation at the lg breakpoint.',
-        code: `const isDesktop = useMediaQuery('(min-width: 1024px)');`,
+        code: `function Header() {
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
+  return isDesktop ? <DesktopNav /> : <MobileMenu />;
+}`,
       },
       {
         title: 'Reduced motion',
@@ -114,7 +117,7 @@ function Layout() {
   );
 }`,
     usage:
-      'Breakpoints are min-width values in pixels. The active name is the largest breakpoint whose min-width is still ≤ current width. Default map: xs 0, sm 640, md 768, lg 1024, xl 1280, 2xl 1536. isMobile is true when width is below the sm value (custom sm if you pass your own map). Pass a custom record to match your design tokens.',
+      'Breakpoints are min-width values in pixels. The active name is the largest breakpoint whose min-width is still ≤ current width. Default map (also exported as defaultBreakpoints): xs 0, sm 640, md 768, lg 1024, xl 1280, 2xl 1536. isMobile is true when width is below the sm value (custom sm if you pass your own map). Pass a custom record to match your design tokens.',
     examples: [
       {
         title: 'Default Tailwind breakpoints',

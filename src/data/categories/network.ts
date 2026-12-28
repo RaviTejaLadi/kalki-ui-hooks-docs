@@ -33,13 +33,25 @@ function Users() {
     examples: [
       {
         title: 'Typed JSON',
-        description: 'Supply a generic for the parsed body.',
-        code: `const { data, loading, error } = useFetch<User[]>('/api/users');`,
+        description: 'Supply a generic for the parsed body and handle loading/errors.',
+        code: `function UserDirectory() {
+  const { data, loading, error } = useFetch<User[]>('/api/users');
+
+  if (loading) return <p>Loading users…</p>;
+  if (error) return <p>Error: {error.message}</p>;
+
+  return <ul>{data?.map((u) => <li key={u.id}>{u.name}</li>)}</ul>;
+}`,
       },
       {
         title: 'Skip until ready',
-        description: 'Pass null to avoid firing a request.',
-        code: `const { data } = useFetch<User>(userId ? \`/api/users/\${userId}\` : null);`,
+        description: 'Pass null to avoid firing a request before an id exists.',
+        code: `function UserDetail({ userId }: { userId: string | null }) {
+  const { data, loading } = useFetch<User>(userId ? \`/api/users/\${userId}\` : null);
+
+  if (!userId) return <p>Select a user</p>;
+  return loading ? <p>Loading…</p> : <p>{data?.name}</p>;
+}`,
       },
       {
         title: 'Custom method and headers',
@@ -102,7 +114,7 @@ function SaveButton() {
   );
 }`,
     usage:
-      'Pass any function that returns a Promise. execute(...args) runs it, sets status to pending, then success or error. loading is true while pending. The latest function is always used, so you do not need to memoize asyncFunction. Set immediate to true to run once on mount with no arguments. Failed calls set error and return undefined from execute.',
+      'Pass any function that returns a Promise. execute(...args) runs it, sets status to pending, then success or error. Concurrent calls are guarded so older superseded promises and unmounted components never overwrite newer state. The latest function is always used without memoizing. Set immediate to true to run once on mount with no arguments. Failed calls set error and return undefined from execute.',
     examples: [
       {
         title: 'Button-triggered request',
@@ -184,7 +196,7 @@ function Profile() {
   );
 }`,
     usage:
-      'Pass a cache key and a fetcher that receives that key. Cached data is shown immediately while a new request runs (stale-while-revalidate). isLoading is true only until the first value exists; isValidating is true whenever a request is in flight. mutate(data?, shouldRevalidate?) writes the cache and optionally revalidates (default true). Pass null as the key to disable. refreshInterval polls; revalidateOnFocus defaults to true.',
+      'Pass a cache key and a fetcher that receives that key. Cached data is shown immediately while a new request runs (stale-while-revalidate). Changing key resets stale state immediately and ignores late responses from the previous key. isLoading is true only until the first value exists; isValidating is true whenever a request is in flight. mutate(data?, shouldRevalidate?) writes the cache and optionally revalidates (default true). Pass null as the key to disable. refreshInterval polls; revalidateOnFocus defaults to true.',
     examples: [
       {
         title: 'Cached profile',
@@ -280,7 +292,7 @@ function Posts() {
   );
 }`,
     usage:
-      'useQuery looks up key in the shared cache. If the cached entry is younger than staleTime, it is reused and no request is sent. Otherwise fetcher() runs. enabled defaults to true; set it false to pause. refetchInterval polls. isLoading is true until the first result; isFetching is true during any request. Pass null as the key to disable. Unlike useSWR, the fetcher does not receive the key — close over what you need.',
+      'useQuery looks up key in the shared cache. If the cached entry is younger than staleTime, it is reused and no request is sent. Otherwise fetcher() runs. Changing key resets to the new key cache (or initialData) and ignores late responses from prior keys. enabled defaults to true; set it false to pause. refetchInterval polls. isLoading is true until the first result; isFetching is true during any request. Pass null as the key to disable. Unlike useSWR, the fetcher does not receive the key — close over what you need.',
     examples: [
       {
         title: 'Fresh for 30 seconds',
@@ -291,12 +303,18 @@ function Posts() {
       },
       {
         title: 'Dependent query',
-        description: 'Wait for an id before fetching.',
-        code: `const { data } = useQuery(
-  userId ? \`user:\${userId}\` : null,
-  () => fetchUser(userId!),
-  { enabled: Boolean(userId) }
-);`,
+        description: 'Wait for an id before fetching and automatically reset on key change.',
+        code: `function ProfileCard({ userId }: { userId?: string }) {
+  const { data, isLoading } = useQuery(
+    userId ? \`user:\${userId}\` : null,
+    () => fetchUser(userId!),
+    { enabled: Boolean(userId), staleTime: 60_000 }
+  );
+
+  if (!userId) return <p>Pick a profile</p>;
+  if (isLoading) return <p>Loading profile…</p>;
+  return <h3>{data?.name}</h3>;
+}`,
       },
       {
         title: 'Polling',
@@ -374,7 +392,7 @@ function Chat() {
   );
 }`,
     usage:
-      'Pass a URL or null to stay disconnected. reconnect defaults to true with a 2000ms reconnectInterval. close() turns reconnect off and closes the socket. send() no-ops unless the socket is OPEN. lastMessage is the most recent MessageEvent. readyState mirrors the WebSocket constants (0 connecting, 1 open, 2 closing, 3 closed). Optional onMessage, onOpen, onClose, onError, and protocols are supported. Changing url reconnects.',
+      'Pass a URL or null to stay disconnected. reconnect defaults to true with a 2000ms reconnectInterval. close() turns reconnect off and closes the socket. send() no-ops unless the socket is OPEN. lastMessage is the most recent MessageEvent. readyState mirrors the WebSocket constants (0 connecting, 1 open, 2 closing, 3 closed). Optional onMessage, onOpen, onClose, onError, and protocols (inline arrays are safely stabilized) are supported. Changing url reconnects cleanly without stale events from the previous socket.',
     examples: [
       {
         title: 'Live messages',

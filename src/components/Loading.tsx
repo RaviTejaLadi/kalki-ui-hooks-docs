@@ -1,14 +1,21 @@
 import React from 'react';
-import { Spinner } from 'kalki-ui';
+import { Box, Spinner, Stack, Text } from 'kalki-ui';
 
 const Loading: React.FC = () => {
   return (
-    <div className="flex min-h-[calc(100vh-3.5rem)] items-center justify-center bg-background">
-      <div className="space-y-3 text-center">
-        <Spinner size="lg" variant="primary" className="mx-auto" />
-        <p className="text-sm text-muted-foreground">Loading…</p>
-      </div>
-    </div>
+    <Box
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      className="min-h-[calc(100vh-3.5rem)] bg-background"
+    >
+      <Stack direction="column" alignItems="center" spacing={12} className="text-center">
+        <Spinner size="lg" variant="primary" />
+        <Text variant="secondary" size="sm">
+          Loading…
+        </Text>
+      </Stack>
+    </Box>
   );
 };
 

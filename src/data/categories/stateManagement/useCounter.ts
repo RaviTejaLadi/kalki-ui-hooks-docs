@@ -31,8 +31,18 @@ function Quantity() {
   examples: [
     {
       title: 'Bounded quantity',
-      description: 'Never go below 0 or above 10.',
-      code: `const { count, increment, decrement } = useCounter(0, { min: 0, max: 10 });`,
+      description: 'Never go below 1 or above 10 in a shopping cart.',
+      code: `function CartQuantity() {
+  const { count, increment, decrement } = useCounter(1, { min: 1, max: 10 });
+
+  return (
+    <div>
+      <button onClick={decrement} disabled={count <= 1}>−</button>
+      <span>{count}</span>
+      <button onClick={increment} disabled={count >= 10}>+</button>
+    </div>
+  );
+}`,
     },
     {
       title: 'Custom step',

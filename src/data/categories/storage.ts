@@ -23,7 +23,7 @@ function ThemePreference() {
   );
 }`,
     usage:
-      'useCookie reads the named cookie on mount and falls back to defaultValue (null by default). set(value, options?) writes the cookie and updates state. Default write options can be passed as the third argument; per-call options merge on top. remove() expires the cookie and sets the value to null. Safe during SSR: document is not accessed on the server.',
+      'useCookie reads and URI-decodes the named cookie on mount (and whenever name changes), falling back to defaultValue (null by default). Malformed third-party cookies are skipped safely. set(value, options?) writes the cookie and updates state; default write options merge with per-call overrides without churning callback identities. remove() expires the cookie and sets the value to null. Safe during SSR.',
     examples: [
       {
         title: 'Persist a preference',
@@ -140,7 +140,7 @@ function DraftEditor() {
   );
 }`,
     usage:
-      'useIndexedDB opens (or creates) dbName / storeName and reads key. While the first read is in progress, loading is true. If the record is missing, value falls back to initialValue. set(next) writes with put and updates state. remove() deletes the record and sets value to undefined. Both mutators are async and rethrow after storing the error. IndexedDB is unavailable during SSR; the hook then sets an error and loading to false.',
+      'useIndexedDB opens (or creates) dbName / storeName and reads key. Inline initialValue objects do not retrigger reads. While the first read is in progress, loading is true. If the record is missing, value falls back to initialValue. set(next) writes with put and waits for the readwrite transaction to commit before resolving. remove() deletes the record and sets value to undefined. Both mutators are async and rethrow after storing the error. SSR-safe: sets an error and loading=false when indexedDB is missing.',
     examples: [
       {
         title: 'Offline draft',
@@ -218,7 +218,7 @@ function Wizard() {
   );
 }`,
     usage:
-      'useHistoryState stores the value on history.state under key (default `"kalki-ui-hooks"`). setState pushes a new history entry; replaceState updates the current entry. Both accept a value or an updater function like useState. A popstate listener restores the value when the user navigates Back or Forward. Use a unique key if several hooks share the same history object.',
+      'useHistoryState stores the value on history.state under key (default `"kalki-ui-hooks"`). setState pushes a new history entry; replaceState updates the current entry. History mutations execute outside the React state updater so React StrictMode never pushes duplicate entries. Both accept a value or an updater function like useState. A popstate listener restores the value when navigating Back or Forward. Use a unique key when multiple hooks share history.state.',
     examples: [
       {
         title: 'Multi-step wizard',
