@@ -39,11 +39,7 @@ const DemoFrame = ({ children, code }: DemoFrameProps) => {
         </>
       ) : null}
       {code ? (
-        <SyntaxHighlighter
-          code={code}
-          language="tsx"
-          className="rounded-none border-0 border-t border-border/70"
-        />
+        <SyntaxHighlighter code={code} language="tsx" className="rounded-none border-0 border-t border-border/70" />
       ) : null}
     </Div>
   );

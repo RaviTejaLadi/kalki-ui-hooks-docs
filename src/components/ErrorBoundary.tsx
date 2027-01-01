@@ -32,20 +32,13 @@ class ErrorBoundary extends Component<Props, State> {
       if (this.props.fallback) return this.props.fallback;
 
       return (
-        <Box
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
-          className="min-h-screen bg-background p-4"
-        >
+        <Box display="flex" alignItems="center" justifyContent="center" className="min-h-screen bg-background p-4">
           <Card className="w-full max-w-md border-border/80 shadow-sm">
             <CardHeader>
               <CardTitle>Something went wrong</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm text-muted-foreground">
-              <Paragraph size="sm">
-                Please try refreshing the page. If the problem persists, contact support.
-              </Paragraph>
+              <Paragraph size="sm">Please try refreshing the page. If the problem persists, contact support.</Paragraph>
               {this.state.error && (
                 <details>
                   <summary className="cursor-pointer font-medium text-foreground">Error details</summary>

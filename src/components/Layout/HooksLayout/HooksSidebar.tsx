@@ -107,7 +107,9 @@ export function HooksSidebar({ className, onNavigate }: { className?: string; on
           <Empty className="border border-dashed border-border px-3 py-8">
             <EmptyHeader>
               <EmptyTitle className="text-sm">No matching hooks</EmptyTitle>
-              <EmptyDescription className="text-xs">No hooks or tags match &ldquo;{searchQuery}&rdquo;.</EmptyDescription>
+              <EmptyDescription className="text-xs">
+                No hooks or tags match &ldquo;{searchQuery}&rdquo;.
+              </EmptyDescription>
             </EmptyHeader>
             <Button size="xs" variant="outline" onClick={() => setSearchQuery('')}>
               Clear filter

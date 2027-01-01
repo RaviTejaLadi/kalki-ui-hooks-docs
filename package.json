@@ -22,7 +22,7 @@
     "@uiw/react-codemirror": "^4.23.6",
     "clsx": "^2.1.1",
     "kalki-ui": "^3.2.3",
-    "kalki-ui-hooks": "^1.0.5",
+    "kalki-ui-hooks": "^1.1.1",
     "kalki-ui-toast": "^1.2.1",
     "lucide-react": "^0.539.0",
     "react": "^19.1.1",

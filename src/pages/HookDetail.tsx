@@ -65,7 +65,14 @@ const HookDetail: React.FC = () => {
 
         <Box className="mb-6 space-y-4">
           <CodeSnippet code={`import { ${hook.name} } from '${PACKAGE_NAME}';`} />
-          <Stack direction="row" flexWrap="wrap" alignItems="center" spacing={8} role="navigation" aria-label="On this page">
+          <Stack
+            direction="row"
+            flexWrap="wrap"
+            alignItems="center"
+            spacing={8}
+            role="navigation"
+            aria-label="On this page"
+          >
             <Link
               to="#usage"
               variant="subtle"

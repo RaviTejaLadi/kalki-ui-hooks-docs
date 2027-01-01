@@ -49,13 +49,7 @@ export const HeroSection = () => {
           </TextReveal>
 
           <TextReveal delay={550}>
-            <Stack
-              direction="column"
-              alignItems="center"
-              justifyContent="center"
-              spacing={12}
-              className="sm:flex-row"
-            >
+            <Stack direction="column" alignItems="center" justifyContent="center" spacing={12} className="sm:flex-row">
               <LinkButton to="/hooks" size="sm" className="group/arrow min-w-[10rem] font-semibold">
                 <LinkText>Explore hooks</LinkText>
                 <LinkIcon>
